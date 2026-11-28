@@ -1,194 +1,172 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>estrelaxOS versions</title>
+    <meta charset="UTF-8">
 
-<meta name="description" content="Consulta y descarga las versiones oficiales de estrelaxOS.">
-<meta name="robots" content="index, follow">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <meta name="robots" content="index, follow">
 
-body {
-    margin: 0;
-    background: white;
-    color: black;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
+    <meta name="description"
+          content="Descarga las versiones oficiales de estrelaxOS y estrelaxOS Gaming Edition.">
 
-header {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 20px 5%;
-    border-bottom: 3px solid black;
-    font-size: 25px;
-}
+    <title>versiones - estrelaxOS</title>
 
-header svg {
-    width: 40px;
-    height: 50px;
-}
+    <style>
 
-header a {
-    color: black;
-    text-decoration: none;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-header em {
-    font-family: cursive;
-    font-size: 32px;
-}
+        body {
+            margin: 0;
+            background: white;
+            color: black;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-main {
-    flex: 1;
-    width: 100%;
-    max-width: 950px;
-    margin: auto;
-    padding: 50px 20px;
-}
+        header {
+            text-align: center;
+            padding: 35px 20px;
+            border-bottom: 2px solid black;
+        }
 
-.titulo {
-    text-align: center;
-    margin-bottom: 40px;
-}
+        header h1 {
+            font-size: 38px;
+            margin: 0;
+        }
 
-.titulo h1 {
-    font-size: 40px;
-}
+        header p {
+            font-size: 18px;
+            margin-bottom: 0;
+        }
 
-.version {
-    border: 3px solid black;
-    padding: 30px;
-    margin-bottom: 25px;
-}
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
 
-.version h2 {
-    font-size: 30px;
-    margin-top: 0;
-}
+        .version {
+            border: 2px solid black;
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
 
-.disponible {
-    color: green;
-    font-weight: bold;
-    font-size: 18px;
-}
+        .version h2 {
+            font-size: 27px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
 
-.desarrollo {
-    color: #b36b00;
-    font-weight: bold;
-    font-size: 18px;
-}
+        .version p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
 
-.boton {
-    display: block;
-    width: 100%;
-    border: 2px solid black;
-    padding: 18px;
-    margin-top: 25px;
-    background: white;
-    color: black;
-    text-align: center;
-    text-decoration: none;
-    font-size: 20px;
-    cursor: pointer;
-}
+        .boton {
+            display: inline-block;
+            background: white;
+            color: black;
+            border: 2px solid black;
+            border-radius: 0;
+            padding: 15px 25px;
+            font-family: inherit;
+            font-size: 18px;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
 
-.boton:hover {
-    background: black;
-    color: white;
-}
+        .boton:hover {
+            background: black;
+            color: white;
+        }
 
-.boton:disabled {
-    background: #eeeeee;
-    color: #777777;
-    border-color: #aaaaaa;
-    cursor: not-allowed;
-}
+        .boton:disabled {
+            background: #eeeeee;
+            color: #777777;
+            border-color: #999999;
+            cursor: not-allowed;
+        }
 
-footer {
-    border-top: 3px solid black;
-    padding: 25px;
-    text-align: center;
-}
+        footer {
+            border-top: 2px solid black;
+            padding: 30px 20px;
+            text-align: center;
+        }
 
-footer a {
-    display: inline-block;
-    color: black;
-    margin: 8px;
-}
+        footer a {
+            color: black;
+            font-size: 18px;
+        }
 
-@media (max-width: 600px) {
-    .titulo h1 {
-        font-size: 30px;
-    }
+        @media (max-width: 600px) {
 
-    .version {
-        padding: 20px;
-    }
-}
-</style>
+            header h1 {
+                font-size: 30px;
+            }
+
+            .version {
+                padding: 20px;
+            }
+
+            .version h2 {
+                font-size: 23px;
+            }
+
+            .boton {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
 <header>
 
-    <svg viewBox="0 0 44 56"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="2.5">
-        <path d="M2 19 L12 3 L22 19 L33 3 L42 19 V54 H2 Z M2 19 H42"/>
-    </svg>
+    <h1>estrelaxOS</h1>
 
-    <a href="index.html">estrelaxOS</a>
-
-    <em>versions</em>
+    <p>versiones de nuestro sistema operativo :D</p>
 
 </header>
 
 <main>
 
-    <section class="titulo">
-
-        <h1>versiones de estrelaxOS</h1>
-
-        <p>descubre nuestras versiones :D</p>
-
-    </section>
+    <!-- VERSION 1.0 -->
 
     <section class="version">
 
-        <h2>estrelaxOS 1.0 para revivir computadoras antiguas</h2>
+        <h2>estrelaxOS 1.0</h2>
 
-        <p class="disponible">
-            ✓ ¡Ya disponible!
+        <p>
+            <strong>Tipo:</strong> Distribución GNU/Linux
         </p>
 
         <p>
-            Nuestra primera versión de estrelaxOS.
+            <strong>Base:</strong> Ubuntu
         </p>
 
         <p>
-            Solo para laptops y computadoras.
-        </p>
-
-        <p>
-            <strong>Tamaño:</strong> 6,13 GB
+            <strong>Arquitectura:</strong> x86_64 (64 bits)
         </p>
 
         <p>
             <strong>Formato:</strong> ISO
+        </p>
+
+        <p>
+            <strong>Estado:</strong> Disponible
         </p>
 
         <p>
@@ -202,26 +180,43 @@ footer a {
 
     </section>
 
+    <!-- GAMING EDITION 0.2 -->
+
     <section class="version">
 
-        <h2>estrelaxOS 2.0 para gaming</h2>
+        <h2>estrelaxOS Gaming Edition 0.2</h2>
 
-        <p class="desarrollo">
-            En desarrollo
+        <p>
+            <strong>Tipo:</strong> Distribución GNU/Linux
         </p>
 
         <p>
-            Todavía estamos creando esta versión
-            de estrelaxOS.
+            <strong>Base:</strong> CachyOS (Arch Linux)
         </p>
 
         <p>
-            Próximamente estará disponible.
+            <strong>Escritorio:</strong> KDE Plasma
         </p>
 
         <p>
-            <strong>Fecha de lanzamiento:</strong>
-            3 de enero de 2027.
+            <strong>Arquitectura:</strong> x86_64 (64 bits)
+        </p>
+
+        <p>
+            <strong>Formato:</strong> ISO
+        </p>
+
+        <p>
+            <strong>Actualizaciones:</strong> Rolling Release
+        </p>
+
+        <p>
+            <strong>Estado:</strong> En desarrollo
+        </p>
+
+        <p>
+            Una distribución Linux diseñada para videojuegos,
+            rendimiento y personalización.
         </p>
 
         <button class="boton" disabled>
@@ -238,27 +233,10 @@ footer a {
         volver al inicio
     </a>
 
-    <a href="support.html">
-        soporte de estrelaxOS
-    </a>
-
-    <a href="forum.html?v=30">
-        foro de estrelaxOS
-    </a>
-
-    <p>
-        creado por Bernard Silva.
-    </p>
-
-    <p>
-        ¿tienes alguna duda?
-        <br>
-        <a href="mailto:estrelaxossupport@gmail.com">
-            estrelaxossupport@gmail.com
-        </a>
-    </p>
+    <p>© 2026 estrelaxOS</p>
 
 </footer>
 
 </body>
+
 </html>
