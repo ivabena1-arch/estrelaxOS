@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Soluciones a problemas de arranque de estrelaxOS Gaming Edition.">
+    <title>soporte | estrelaxOS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: white;
+            color: black;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid black;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin: 0;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            border: 2px solid black;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .warning {
+            background: #fff4cc;
+            border: 2px solid black;
+            padding: 15px;
+        }
+
+        pre {
+            background: #f2f2f2;
+            border: 1px solid black;
+            padding: 15px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .button {
+            display: inline-block;
+            background: white;
+            color: black;
+            border: 2px solid black;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: black;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 2px solid black;
+            padding: 30px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>estrelaxOS</h1>
+        <p>centro de soporte :D</p>
+        <a class="button" href="index.html">
+            volver al inicio
+        </a>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>¿estrelaxOS tarda mucho en arrancar?</h2>
+
+            <p>
+                Si estrelaxOS Gaming Edition 0.2 tarda demasiado
+                en iniciar, se queda en una pantalla negra o
+                muestra el logo sin avanzar, sigue estas instrucciones.
+            </p>
+
+            <div class="warning">
+                <strong>Importante:</strong>
+                No es normal que el sistema tarde horas en arrancar.
+                No necesitas esperar tanto tiempo.
+            </div>
+        </section>
+
+        <section>
+            <h2>1. iniciar en modo gráfico seguro</h2>
+
+            <p>
+                Reinicia tu computadora y selecciona esta opción
+                en el menú de arranque:
+            </p>
+
+            <pre>estrelaxOS Safe Graphics Mode</pre>
+
+            <p>
+                Este modo puede ayudar cuando existen problemas
+                con los controladores gráficos.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. utilizar el kernel LTS</h2>
+
+            <p>
+                Si el modo gráfico seguro no funciona, reinicia
+                nuevamente y selecciona:
+            </p>
+
+            <pre>estrelaxOS LTS Kernel</pre>
+
+            <p>
+                Esta opción utiliza un kernel de soporte
+                prolongado como alternativa de arranque.
+            </p>
+        </section>
+
+        <section>
+            <h2>3. mostrar los errores de arranque</h2>
+
+            <ol>
+                <li>
+                    Reinicia tu computadora.
+                </li>
+
+                <li>
+                    Selecciona Start estrelaxOS Gaming Edition.
+                </li>
+
+                <li>
+                    En GRUB, presiona la tecla E.
+                </li>
+
+                <li>
+                    Busca la línea que comienza con linux.
+                </li>
+
+                <li>
+                    Elimina únicamente estas palabras:
+                    <pre>quiet splash</pre>
+                </li>
+
+                <li>
+                    Presiona Ctrl + X o F10 para arrancar.
+                </li>
+            </ol>
+
+            <p>
+                Ahora podrás visualizar los mensajes de arranque
+                y detectar posibles errores.
+            </p>
+
+            <p>
+                Esta modificación es temporal y no altera
+                permanentemente tu sistema.
+            </p>
+        </section>
+
+        <section>
+            <h2>4. ¿todavía tienes problemas?</h2>
+
+            <p>
+                Si ninguna de estas soluciones funciona,
+                toma una fotografía de la pantalla donde
+                se detiene el arranque.
+            </p>
+
+            <p>
+                Incluye el modelo de tu computadora,
+                procesador, tarjeta gráfica y memoria RAM
+                al informar del problema.
+            </p>
+
+            <a class="button" href="forum.html">
+                visitar nuestro foro
+            </a>
+        </section>
+
+        <section>
+            <h2>información de la distribución</h2>
+
+            <p><strong>Sistema:</strong> estrelaxOS Gaming Edition</p>
+            <p><strong>Versión:</strong> 0.2</p>
+            <p><strong>Base:</strong> CachyOS / Arch Linux</p>
+            <p><strong>Escritorio:</strong> KDE Plasma</p>
+            <p><strong>Arquitectura:</strong> x86_64</p>
+            <p><strong>Estado:</strong> En desarrollo</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>gracias por utilizar estrelaxOS :D</p>
+        <p>© 2026 estrelaxOS</p>
+
+        <a class="button" href="index.html">
+            volver al inicio
+        </a>
+    </footer>
+
+</body>
+</html>
