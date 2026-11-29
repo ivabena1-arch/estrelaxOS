@@ -7,7 +7,7 @@
 
 <title>estrelaxOS support</title>
 
-<meta name="description" content="Soporte oficial de estrelaxOS. Encuentra soluciones a problemas de instalación, reinicio y funcionamiento.">
+<meta name="description" content="Soporte oficial de estrelaxOS. Encuentra soluciones a problemas de instalación, arranque y funcionamiento.">
 <meta name="robots" content="index, follow">
 
 <style>
@@ -119,6 +119,20 @@ main {
     line-height: 1.6;
 }
 
+pre {
+    background: #f4f4f4;
+    border: 1px solid black;
+    padding: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+kbd {
+    border: 1px solid black;
+    padding: 3px 6px;
+    background: #eeeeee;
+}
+
 footer {
     border-top: 3px solid black;
     padding: 25px;
@@ -167,18 +181,30 @@ a {
 </section>
 
 <section class="aviso">
+
     <strong>AVISO:</strong>
 
-    <p>estrelaxOS ya esta disponible y puede
-    presentar errores de instalación y reinicio.</p>
+    <p>estrelaxOS puede presentar errores de instalación,
+    reinicio y arranque.</p>
 
     <p>Realiza una copia de seguridad de tus archivos
     antes de instalar el sistema operativo.</p>
+
+    <p>Si estrelaxOS Gaming Edition 0.2 tarda demasiado
+    en cargar, consulta nuestras instrucciones de arranque.</p>
+
+    <a class="boton" href="#arranque">
+        ver instrucciones de arranque
+    </a>
+
 </section>
 
 <h2>selecciona tu problema</h2>
 
+<!-- ERROR DE INSTALACIÓN -->
+
 <details class="problema">
+
     <summary>error de instalación</summary>
 
     <div class="solucion">
@@ -209,9 +235,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- ERROR AL REINICIAR -->
+
 <details class="problema">
+
     <summary>error al reiniciar</summary>
 
     <div class="solucion">
@@ -228,9 +258,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- PANTALLA NEGRA -->
+
 <details class="problema">
+
     <summary>pantalla negra</summary>
 
     <div class="solucion">
@@ -241,14 +275,136 @@ a {
         <p>Indica el modelo de tu computadora,
         procesador y tarjeta gráfica.</p>
 
+        <a class="boton" href="#arranque">
+            consultar instrucciones de arranque
+        </a>
+
         <a class="boton" href="forum.html">
             pedir ayuda en el foro
         </a>
 
     </div>
+
 </details>
 
+<!-- PROBLEMAS DE ARRANQUE -->
+
+<details class="problema" id="arranque">
+
+    <summary>estrelaxOS tarda demasiado en arrancar</summary>
+
+    <div class="solucion">
+
+        <h2>estrelaxOS Gaming Edition 0.2</h2>
+
+        <p>Si estrelaxOS tarda demasiado en cargar,
+        se queda mostrando el logo o no llega al
+        escritorio, sigue estas instrucciones.</p>
+
+        <p><strong>IMPORTANTE:</strong> no es normal que
+        estrelaxOS tarde horas en iniciar.</p>
+
+        <h3>1. iniciar en modo gráfico seguro</h3>
+
+        <p>Reinicia tu computadora y, en el menú de
+        arranque del USB de estrelaxOS, selecciona:</p>
+
+        <pre>estrelaxOS Safe Graphics Mode</pre>
+
+        <p>Presiona Enter y espera a que el sistema
+        termine de iniciar.</p>
+
+        <p>Este modo puede ayudar si existen problemas
+        relacionados con los controladores gráficos.</p>
+
+        <h3>2. utilizar el kernel LTS</h3>
+
+        <p>Si el problema continúa, reinicia tu computadora
+        y selecciona la siguiente opción:</p>
+
+        <pre>estrelaxOS LTS Kernel</pre>
+
+        <p>Presiona Enter para iniciar con el kernel LTS.</p>
+
+        <h3>3. mostrar los errores de arranque</h3>
+
+        <p>Si ninguna de las opciones anteriores funciona,
+        sigue estos pasos desde el menú GRUB:</p>
+
+        <ol>
+
+            <li>
+                Selecciona la opción:
+                <pre>Start estrelaxOS Gaming Edition</pre>
+            </li>
+
+            <li>
+                Presiona la tecla <kbd>E</kbd>.
+            </li>
+
+            <li>
+                Busca la línea que comienza con
+                <code>linux</code>.
+            </li>
+
+            <li>
+                Elimina únicamente estas dos palabras:
+                <pre>quiet splash</pre>
+            </li>
+
+            <li>
+                No elimines el resto de la línea.
+            </li>
+
+            <li>
+                Presiona <kbd>Ctrl</kbd> + <kbd>X</kbd>
+                o <kbd>F10</kbd> para iniciar.
+            </li>
+
+        </ol>
+
+        <p>Ahora podrás ver los mensajes de arranque
+        en lugar de la animación de inicio.</p>
+
+        <p>Esta modificación es temporal y no cambia
+        permanentemente el sistema operativo.</p>
+
+        <h3>4. informar del problema</h3>
+
+        <p>Si estrelaxOS sigue sin arrancar, toma una
+        fotografía del mensaje donde se detiene el sistema.</p>
+
+        <p>Envíanos la siguiente información:</p>
+
+        <ul>
+            <li>Modelo de la computadora.</li>
+            <li>Procesador.</li>
+            <li>Tarjeta gráfica.</li>
+            <li>Memoria RAM.</li>
+            <li>Versión de estrelaxOS.</li>
+            <li>Fotografía del error.</li>
+        </ul>
+
+        <p>Estamos investigando los problemas de arranque
+        de estrelaxOS Gaming Edition 0.2.</p>
+
+        <a class="boton" href="forum.html">
+            pedir ayuda en el foro
+        </a>
+
+        <a class="boton"
+           href="mailto:estrelaxossupport@gmail.com?subject=Problema%20de%20arranque">
+            informar problema de arranque
+        </a>
+
+    </div>
+
+</details>
+
+<!-- WIFI -->
+
 <details class="problema">
+
     <summary>problemas con Wi-Fi</summary>
 
     <div class="solucion">
@@ -267,9 +423,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- SONIDO -->
+
 <details class="problema">
+
     <summary>problemas con el sonido</summary>
 
     <div class="solucion">
@@ -284,9 +444,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- JUEGOS -->
+
 <details class="problema">
+
     <summary>problemas con los juegos</summary>
 
     <div class="solucion">
@@ -302,9 +466,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- ESTRELAX MOBILE -->
+
 <details class="problema">
+
     <summary>problemas con estrelax Mobile</summary>
 
     <div class="solucion">
@@ -326,9 +494,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- OTROS PROBLEMAS -->
+
 <details class="problema">
+
     <summary>otros problemas</summary>
 
     <div class="solucion">
@@ -344,13 +516,17 @@ a {
         </a>
 
     </div>
+
 </details>
 
 <br>
 
 <h2>contactos de soporte</h2>
 
+<!-- SOPORTE ESTRELAXOS -->
+
 <details class="problema">
+
     <summary>soporte de estrelaxOS</summary>
 
     <div class="solucion">
@@ -369,9 +545,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- SOPORTE DEBIAN -->
+
 <details class="problema">
+
     <summary>soporte de Debian</summary>
 
     <div class="solucion">
@@ -395,9 +575,13 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- SOPORTE UBUNTU -->
+
 <details class="problema">
+
     <summary>soporte de Ubuntu</summary>
 
     <div class="solucion">
@@ -421,9 +605,43 @@ a {
         </a>
 
     </div>
+
 </details>
 
+<!-- SOPORTE CACHYOS -->
+
 <details class="problema">
+
+    <summary>documentación de CachyOS</summary>
+
+    <div class="solucion">
+
+        <p>estrelaxOS Gaming Edition 0.2 está basado
+        en CachyOS (Arch Linux).</p>
+
+        <p>Puedes consultar su documentación para
+        obtener información adicional.</p>
+
+        <a class="boton"
+           href="https://wiki.cachyos.org/"
+           target="_blank" rel="noopener noreferrer">
+            documentación de CachyOS
+        </a>
+
+        <a class="boton"
+           href="https://wiki.archlinux.org/"
+           target="_blank" rel="noopener noreferrer">
+            documentación de Arch Linux
+        </a>
+
+    </div>
+
+</details>
+
+<!-- SOPORTE POSTMARKETOS -->
+
+<details class="problema">
+
     <summary>soporte de postmarketOS</summary>
 
     <div class="solucion">
@@ -444,6 +662,7 @@ a {
         </a>
 
     </div>
+
 </details>
 
 <br>
@@ -477,10 +696,33 @@ de error. No compartas contraseñas ni datos privados.</p>
     <p>¿tienes alguna duda?</p>
 
     <a href="mailto:estrelaxossupport@gmail.com">
-       estrelaxossupport@gmail.com
+        estrelaxossupport@gmail.com
     </a>
 
 </footer>
+
+<script>
+function abrirInstrucciones() {
+    if (window.location.hash === "#arranque") {
+        const apartado = document.getElementById("arranque");
+
+        apartado.open = true;
+        apartado.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+window.addEventListener("DOMContentLoaded", abrirInstrucciones);
+window.addEventListener("hashchange", abrirInstrucciones);
+
+document.querySelectorAll('a[href="#arranque"]').forEach(function(enlace) {
+    enlace.addEventListener("click", function() {
+        document.getElementById("arranque").open = true;
+    });
+});
+</script>
 
 </body>
 </html>
