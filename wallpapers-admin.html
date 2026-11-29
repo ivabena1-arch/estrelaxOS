@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>estrelaxOS wallpapers admin</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px;
+    border-bottom: 3px solid black;
+    font-size: 25px;
+}
+
+header svg {
+    width: 40px;
+    height: 50px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+form {
+    max-width: 450px;
+    margin: 30px auto;
+    border: 3px solid black;
+    padding: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid black;
+    margin: 10px 0 20px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px;
+    border: 2px solid black;
+    background: white;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: black;
+    color: white;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#lista {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%,280px),1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+article {
+    border: 2px solid black;
+    padding: 15px;
+    overflow-wrap: anywhere;
+}
+
+article img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.eliminar {
+    background: #b00020;
+    color: white;
+    border-color: #b00020;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 3px solid black;
+}
+
+a {
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<svg viewBox="0 0 44 56"
+     fill="none"
+     stroke="black"
+     stroke-width="2.5">
+    <path d="M2 19 L12 3 L22 19 L33 3 L42 19 V54 H2 Z M2 19 H42"/>
+</svg>
+
+<span>estrelaxOS <i>admin</i></span>
+
+</header>
+
+<main>
+
+<form id="login">
+
+    <h2>iniciar sesión</h2>
+
+    <label for="correo">Correo electrónico</label>
+
+    <input id="correo"
+           type="email"
+           autocomplete="username"
+           required>
+
+    <label for="password">Contraseña</label>
+
+    <input id="password"
+           type="password"
+           autocomplete="current-password"
+           required>
+
+    <button id="entrar" type="submit">
+        entrar
+    </button>
+
+</form>
+
+<p id="mensaje" role="status"></p>
+
+<section id="panel" hidden>
+
+    <h1>administrar fondos de pantalla</h1>
+
+    <p>Panel exclusivo del administrador de estrelaxOS.</p>
+
+    <button id="actualizar">actualizar</button>
+
+    <button id="salir">cerrar sesión</button>
+
+    <div id="lista"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <a href="wallpapers.html">volver a wallpapers</a>
+
+    <p>estrelaxOS wallpapers admin</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const db = supabase.createClient(
+    "https://zcnvidliedwjfmjgoowr.supabase.co",
+    "sb_publishable_imu6QQNs89lWMlFcgJhaOA_kr8hspQo",
+    {
+        auth: {
+            storageKey: "estrelax-wallpapers-admin",
+            persistSession: false
+        }
+    }
+);
+
+const $ = id => document.getElementById(id);
+
+async function verificarAdmin() {
+
+    const {data, error} =
+        await db.rpc("is_wallpaper_admin");
+
+    if (error) throw error;
+
+    if (data !== true) {
+        throw new Error(
+            "No tienes permisos de administrador."
+        );
+    }
+}
+
+$("login").onsubmit = async e => {
+
+    e.preventDefault();
+
+    $("entrar").disabled = true;
+
+    $("mensaje").textContent =
+        "Comprobando permisos...";
+
+    try {
+
+        const {error} =
+            await db.auth.signInWithPassword({
+
+                email: $("correo").value,
+
+                password: $("password").value
+
+            });
+
+        if (error) throw error;
+
+        await verificarAdmin();
+
+        $("login").reset();
+
+        $("login").hidden = true;
+
+        $("panel").hidden = false;
+
+        $("mensaje").textContent = "";
+
+        await cargar();
+
+    } catch (error) {
+
+        await db.auth.signOut({scope:"local"});
+
+        $("panel").hidden = true;
+
+        $("login").hidden = false;
+
+        $("mensaje").textContent = error.message;
+
+    } finally {
+
+        $("entrar").disabled = false;
+
+    }
+};
+
+async function cargar() {
+
+    try {
+
+        await verificarAdmin();
+
+        const {data,error} = await db
+            .from("wallpapers")
+            .select("*")
+            .order("created_at", {
+                ascending:false
+            });
+
+        if (error) throw error;
+
+        $("lista").replaceChildren();
+
+        for (const fondo of data) {
+
+            const tarjeta =
+                document.createElement("article");
+
+            const url = await db.storage
+                .from("wallpapers")
+                .createSignedUrl(
+                    fondo.image_path,
+                    600
+                );
+
+            const imagen =
+                document.createElement("img");
+
+            imagen.alt = fondo.title;
+
+            if (!url.error) {
+                imagen.src = url.data.signedUrl;
+            }
+
+            const titulo =
+                document.createElement("h2");
+
+            titulo.textContent = fondo.title;
+
+            const autor =
+                document.createElement("p");
+
+            autor.textContent =
+                "Autor: " + fondo.author;
+
+            const eliminar =
+                document.createElement("button");
+
+            eliminar.className = "eliminar";
+
+            eliminar.textContent =
+                "eliminar publicación";
+
+            eliminar.onclick = async () => {
+
+                if (!confirm(
+                    "¿Eliminar este fondo definitivamente?"
+                )) {
+                    return;
+                }
+
+                eliminar.disabled = true;
+
+                try {
+
+                    await verificarAdmin();
+
+                    const archivo = await db.storage
+                        .from("wallpapers")
+                        .remove([fondo.image_path]);
+
+                    if (archivo.error) {
+                        throw archivo.error;
+                    }
+
+                    const registro = await db
+                        .from("wallpapers")
+                        .delete()
+                        .eq("id", fondo.id)
+                        .select("id");
+
+                    if (registro.error) {
+                        throw registro.error;
+                    }
+
+                    if (!registro.data.length) {
+                        throw new Error(
+                            "No se eliminó el registro."
+                        );
+                    }
+
+                    $("mensaje").textContent =
+                        "Publicación eliminada.";
+
+                    await cargar();
+
+                } catch (error) {
+
+                    $("mensaje").textContent =
+                        error.message;
+
+                } finally {
+
+                    eliminar.disabled = false;
+
+                }
+            };
+
+            tarjeta.append(
+                imagen,
+                titulo,
+                autor,
+                eliminar
+            );
+
+            $("lista").append(tarjeta);
+        }
+
+        if (!data.length) {
+
+            $("lista").textContent =
+                "No hay publicaciones.";
+
+        }
+
+    } catch (error) {
+
+        $("mensaje").textContent =
+            error.message;
+
+    }
+}
+
+$("actualizar").onclick = cargar;
+
+$("salir").onclick = async () => {
+
+    await db.auth.signOut({scope:"local"});
+
+    $("lista").replaceChildren();
+
+    $("panel").hidden = true;
+
+    $("login").hidden = false;
+
+    $("mensaje").textContent =
+        "Sesión cerrada.";
+
+};
+
+</script>
+
+</body>
+</html>
