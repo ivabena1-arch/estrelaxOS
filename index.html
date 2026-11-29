@@ -9,7 +9,7 @@
 
     <meta name="google-site-verification" content="uyTOtFjKnejG_EcAsOhQqmzklQnj896v72BYmJDi1H8">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="estrelaxOS es una distribución Linux chileno basada en ubuntu.">
+    <meta name="description" content="estrelaxOS es una distribución Linux chilena.">
 
     <link rel="stylesheet" href="style.css">
 
@@ -61,6 +61,24 @@
             padding: 12px 25px;
             cursor: pointer;
         }
+
+        .boton-soporte {
+            display: block;
+            background: white;
+            color: black;
+            border: 2px solid black;
+            padding: 15px;
+            margin: 15px auto;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .boton-soporte:hover {
+            background: black;
+            color: white;
+        }
     </style>
 </head>
 
@@ -87,16 +105,30 @@
         <section class="about">
 
             <h2>¿qué es estrelaxOS?</h2>
-            <p>estrelaxOS es una distribución de Linux basada en ubuntu.</p>
+
+            <p>
+                estrelaxOS es una distribución de Linux chilena.
+                Nuestra versión 1.0 está basada en Ubuntu y
+                Gaming Edition 0.2 está basada en CachyOS
+                (Arch Linux).
+            </p>
 
             <h2>¿para qué sirve estrelaxOS?</h2>
-            <p>Está diseñado para jugar y revivir computadoras del año 2013.</p>
 
-            <h2>¿quiénes fueron los fundadores?</h2>
-            <p>Los fundadores fue Bernard Silva.</p>
+            <p>
+                Está diseñado para jugar y revivir
+                computadoras del año 2013.
+            </p>
+
+            <h2>¿quién fue el fundador?</h2>
+
+            <p>El fundador fue Bernard Silva.</p>
 
             <h2>¿es fácil instalar estrelaxOS?</h2>
-            <p>Está diseñado para tener una instalación sencilla, parecida a la de ubuntu.</p>
+
+            <p>
+                Está diseñado para tener una instalación sencilla.
+            </p>
 
         </section>
 
@@ -107,7 +139,10 @@
                 descargar
             </button>
 
-            <p>todavía estamos creando estrelaxOS y estrelax moblie </p>
+            <p>
+                todavía estamos creando estrelaxOS
+                y estrelax Mobile
+            </p>
 
             <a class="big donate"
                href="https://www.flow.cl/btn.php?token=s6e139b2f71a3bddc4fef63ba34413fd19502fe1"
@@ -115,14 +150,16 @@
                rel="noopener noreferrer">
                 dónanos :D
             </a>
-            
-           <button onclick="window.location.href='wallpapers.html'">
-    publicar fondo de pantalla
-</button>
 
-<a class="big" href="soporte.html">
-    soporte y solución de problemas
-</a>
+            <button onclick="window.location.href='wallpapers.html'">
+                publicar fondo de pantalla
+            </button>
+
+            <p>¿Tienes problemas al iniciar estrelaxOS?</p>
+
+            <a class="big boton-soporte" href="soporte.html">
+                solucionar problemas de arranque
+            </a>
 
         </section>
 
@@ -130,9 +167,9 @@
 
             creado por el fundador
 
-            <div class="signature">bernard silva</div>
-
-            
+            <div class="signature">
+                bernard silva
+            </div>
 
         </section>
 
@@ -141,21 +178,30 @@
 </main>
 
 <footer>
-    <a href="versions.html">versiones de estrelaxOS</a>
-    
-    <a href="support.html">soporte de estrelaxOS</a>
 
-    <a href="forum.html?v=4">foro de estrelaxOS</a>
+    <a href="versions.html">
+        versiones de estrelaxOS
+    </a>
+
+    <a href="support.html">
+        soporte de estrelaxOS
+    </a>
+
+    <a href="forum.html?v=4">
+        foro de estrelaxOS
+    </a>
 
     <div>
         ¿tienes alguna duda? contáctanos a
         <br>
+
         <a href="mailto:estrelaxossupport@gmail.com">
             estrelaxossupport@gmail.com
         </a>
     </div>
 
 </footer>
+
 <dialog id="descargas">
 
     <h2>elige tu sistema operativo</h2>
@@ -165,7 +211,10 @@
         estrelaxOS
     </button>
 
-    <p>Solo para laptops y computadoras — ¡Ya disponible!</p>
+    <p>
+        Solo para laptops y computadoras.
+        Consulta las versiones disponibles.
+    </p>
 
     <button class="opcion"
         onclick="window.location.href='mobile.html'">
@@ -174,14 +223,30 @@
 
     <p>Solo para celulares y tablets</p>
 
+    <hr>
+
+    <h3>¿problemas al arrancar?</h3>
+
+    <p>
+        Si estrelaxOS tarda demasiado en iniciar,
+        muestra una pantalla negra o se queda cargando,
+        consulta nuestras instrucciones.
+    </p>
+
+    <a class="boton-soporte" href="soporte.html">
+        solucionar problemas de arranque
+    </a>
+
     <button class="cerrar"
         onclick="document.getElementById('descargas').close()">
         cerrar
     </button>
 
 </dialog>
+
 <a href="https://mega.nz/file/i5BkzQIT#y8JBFlNj4fpnqVy2uRsoWHasxn7T6qQmffqN4BLL8JQ"
-   target="_blank" rel="noopener"
+   target="_blank"
+   rel="noopener noreferrer"
    style="
     display: flex;
     align-items: center;
@@ -202,6 +267,6 @@
 ">
     siempre haremos estas promesas :D
 </a>
-    
+
 </body>
 </html>
