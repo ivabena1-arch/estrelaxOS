@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>estrelaxOS wallpapers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:black;font-family:Arial,sans-serif}
+header,footer{padding:25px;border-bottom:3px solid black}
+header{display:flex;align-items:center;gap:12px;font-size:25px}
+header svg{width:40px;height:50px}
+main{max-width:1200px;margin:auto;padding:25px}
+.hero{text-align:center;padding:30px}
+button,input{padding:12px;border:2px solid black;background:white;font-size:16px}
+button{cursor:pointer}
+button:hover{background:black;color:white}
+button:disabled{opacity:.5}
+input{width:100%;margin:10px 0}
+#galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+article{border:2px solid black;padding:15px;overflow-wrap:anywhere}
+article img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#eee}
+dialog{border:3px solid black;width:450px;max-width:95%}
+dialog::backdrop{background:#0008}
+footer{text-align:center;border-top:3px solid black;border-bottom:0}
+a{color:black;margin:8px}
+</style>
+</head>
+<body>
+
+<header>
+<svg viewBox="0 0 44 56" fill="none" stroke="black" stroke-width="2.5">
+<path d="M2 19 L12 3 L22 19 L33 3 L42 19 V54 H2 Z M2 19 H42"/>
+</svg>
+<a href="index.html">estrelaxOS</a>
+<i>wallpapers</i>
+</header>
+
+<main>
+<section class="hero">
+<h1>fondos de pantalla</h1>
+<p>comparte tus fondos de pantalla :D</p>
+<button id="abrir">publicar fondo de pantalla</button>
+<p>No publiques contenido inapropiado ni imágenes sin permiso.</p>
+</section>
+
+<h2>fondos de la comunidad</h2>
+<div id="galeria">cargando...</div>
+</main>
+
+<dialog id="modal">
+<h2>publicar fondo de pantalla</h2>
+
+<form id="formulario">
+<label>Tu nombre</label>
+<input id="autor" maxlength="40" required>
+
+<label>Nombre del fondo</label>
+<input id="titulo" maxlength="100" required>
+
+<label>Imagen</label>
+<input id="imagen" type="file"
+accept="image/png,image/jpeg,image/webp" required>
+
+<p>PNG, JPG o WEBP. Máximo 10 MiB.</p>
+
+<button id="publicar" type="submit">publicar</button>
+<button id="cerrar" type="button">cancelar</button>
+
+<p id="mensaje" role="status"></p>
+</form>
+</dialog>
+
+<footer>
+<a href="index.html">inicio</a>
+<a href="forum.html">foro</a>
+<a href="support.html">soporte</a>
+<a href="wallpapers-admin.html">administrador</a>
+<p>estrelaxOS wallpapers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const db = supabase.createClient(
+    "https://zcnvidliedwjfmjgoowr.supabase.co",
+    "sb_publishable_imu6QQNs89lWMlFcgJhaOA_kr8hspQo"
+);
+
+const $ = id => document.getElementById(id);
+
+$("abrir").onclick = () => $("modal").showModal();
+
+$("cerrar").onclick = () => {
+    if (!$("publicar").disabled) $("modal").close();
+};
+
+$("modal").addEventListener("cancel", e => {
+    if ($("publicar").disabled) e.preventDefault();
+});
+
+async function cargarFondos() {
+    try {
+        const {data, error} = await db
+            .from("wallpapers")
+            .select("title,author,image_path")
+            .order("created_at", {ascending:false})
+            .limit(100);
+
+        if (error) throw error;
+
+        $("galeria").replaceChildren();
+
+        for (const fondo of data) {
+            const url = await db.storage
+                .from("wallpapers")
+                .createSignedUrl(fondo.image_path, 600);
+
+            if (url.error) continue;
+
+            const tarjeta = document.createElement("article");
+
+            const imagen = document.createElement("img");
+            imagen.src = url.data.signedUrl;
+            imagen.alt = fondo.title;
+            imagen.loading = "lazy";
+
+            const titulo = document.createElement("h2");
+            titulo.textContent = fondo.title;
+
+            const autor = document.createElement("p");
+            autor.textContent = "Publicado por: " + fondo.author;
+
+            const descargar = document.createElement("button");
+            descargar.textContent = "descargar";
+
+            descargar.onclick = async () => {
+                const resultado = await db.storage
+                    .from("wallpapers")
+                    .createSignedUrl(
+                        fondo.image_path,
+                        60,
+                        {download:true}
+                    );
+
+                if (resultado.error) {
+                    alert(resultado.error.message);
+                    return;
+                }
+
+                location.href = resultado.data.signedUrl;
+            };
+
+            tarjeta.append(imagen,titulo,autor,descargar);
+            $("galeria").append(tarjeta);
+        }
+
+        if (!$("galeria").children.length) {
+            $("galeria").textContent =
+                "Todavía no hay fondos disponibles.";
+        }
+
+    } catch (error) {
+        $("galeria").textContent = error.message;
+    }
+}
+
+$("formulario").onsubmit = async e => {
+    e.preventDefault();
+
+    const archivo = $("imagen").files[0];
+    const titulo = $("titulo").value.trim();
+    const autor = $("autor").value.trim();
+
+    const formatos = {
+        "image/png":"png",
+        "image/jpeg":"jpg",
+        "image/webp":"webp"
+    };
+
+    if (!archivo || !titulo || !autor) {
+        $("mensaje").textContent = "Completa todos los campos.";
+        return;
+    }
+
+    if (!formatos[archivo.type]) {
+        $("mensaje").textContent = "Formato no permitido.";
+        return;
+    }
+
+    if (archivo.size > 10 * 1024 * 1024) {
+        $("mensaje").textContent = "Máximo 10 MiB.";
+        return;
+    }
+
+    $("publicar").disabled = true;
+    $("mensaje").textContent = "Publicando...";
+
+    try {
+        const sesion = await db.auth.getSession();
+
+        if (sesion.error) throw sesion.error;
+
+        let usuario = sesion.data.session?.user;
+
+        if (!usuario) {
+            const acceso = await db.auth.signInAnonymously();
+
+            if (acceso.error) throw acceso.error;
+
+            usuario = acceso.data.user;
+        }
+
+        const ruta = usuario.id + "/" +
+            crypto.randomUUID() + "." +
+            formatos[archivo.type];
+
+        const subida = await db.storage
+            .from("wallpapers")
+            .upload(ruta, archivo, {
+                contentType:archivo.type,
+                upsert:false
+            });
+
+        if (subida.error) throw subida.error;
+
+        const registro = await db
+            .from("wallpapers")
+            .insert({
+                title:titulo,
+                author:autor,
+                image_path:ruta
+            });
+
+        if (registro.error) throw registro.error;
+
+        $("formulario").reset();
+        $("mensaje").textContent = "";
+        $("modal").close();
+
+        await cargarFondos();
+
+    } catch (error) {
+        $("mensaje").textContent = "Error: " + error.message;
+    } finally {
+        $("publicar").disabled = false;
+    }
+};
+
+cargarFondos();
+</script>
+
+</body>
+</html>
