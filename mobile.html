@@ -2,420 +2,280 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>estrelax Mobile</title>
+    <title>estrelax mobile - descargar</title>
 
-<meta name="description" content="estrelax Mobile es un sistema operativo Linux para celulares y tablets basado en postmarketOS.">
-<meta name="robots" content="index, follow">
+    <meta name="description"
+          content="Descarga estrelax mobile 1.0 Preview.">
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    background: white;
-    color: black;
-    font-family: Arial, sans-serif;
-}
+        body {
+            margin: 0;
+            background: white;
+            color: black;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-header {
-    padding: 25px;
-    border-bottom: 2px solid black;
-}
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 4%;
+            border-bottom: 3px solid black;
+        }
 
-header a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: black;
-    text-decoration: none;
-    font-size: 30px;
-    font-weight: bold;
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: black;
+            text-decoration: none;
+            font-size: 22px;
+        }
 
-header svg {
-    width: 35px;
-    height: 45px;
-}
+        .logo svg {
+            width: 45px;
+            height: 55px;
+        }
 
-main {
-    max-width: 1000px;
-    margin: auto;
-    padding: 30px 20px;
-}
+        main {
+            flex: 1;
+            padding: 100px 4% 70px;
+        }
 
-.hero {
-    text-align: center;
-    padding: 40px 0;
-}
+        h1 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: normal;
+            margin: 0 0 80px;
+        }
 
-.hero h1 {
-    font-size: 45px;
-    margin-bottom: 10px;
-}
+        .contenido {
+            display: grid;
+            grid-template-columns: 1fr 1.7fr 1fr;
+            align-items: start;
+            gap: 45px;
+        }
 
-.info {
-    border: 2px solid black;
-    padding: 20px;
-    margin-bottom: 30px;
-}
+        section {
+            text-align: center;
+        }
 
-#buscador {
-    width: 100%;
-    padding: 15px;
-    font-size: 17px;
-    border: 2px solid black;
-    margin-bottom: 25px;
-    background: white;
-    color: black;
-}
+        h2 {
+            font-size: 30px;
+            font-weight: normal;
+        }
 
-.dispositivos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
-}
+        p {
+            font-size: 23px;
+            line-height: 1.5;
+        }
 
-.dispositivo {
-    border: 2px solid black;
-    padding: 20px;
-}
+        .boton {
+            display: block;
+            border: 3px solid black;
+            background: white;
+            color: black;
+            text-decoration: none;
+            padding: 30px 15px;
+            font-size: 48px;
+            margin: 25px 0;
+            transition: 0.2s;
+        }
 
-.dispositivo h3 {
-    margin-top: 0;
-}
+        .boton:hover {
+            background: black;
+            color: white;
+        }
 
-button, .boton {
-    display: inline-block;
-    border: 2px solid black;
-    background: white;
-    color: black;
-    padding: 12px 20px;
-    font-size: 16px;
-    text-decoration: none;
-    cursor: pointer;
-}
+        .secundario {
+            font-size: 25px;
+            padding: 20px;
+        }
 
-button:hover, .boton:hover {
-    background: black;
-    color: white;
-}
+        .informacion {
+            font-size: 18px;
+        }
 
-.estado {
-    font-size: 14px;
-    color: #555;
-}
+        .aviso {
+            max-width: 700px;
+            margin: 60px auto 0;
+            text-align: center;
+            font-size: 17px;
+            line-height: 1.6;
+        }
 
-footer {
-    border-top: 2px solid black;
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 40px;
-}
+        footer {
+            border-top: 3px solid black;
+            text-align: center;
+            padding: 25px;
+        }
 
-footer a {
-    color: black;
-}
+        footer a {
+            color: black;
+            margin: 10px 20px;
+            display: inline-block;
+            text-decoration: none;
+        }
 
-[hidden] {
-    display: none !important;
-}
-</style>
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 850px) {
+            main {
+                padding: 50px 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+
+            .contenido {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .boton {
+                font-size: 35px;
+            }
+
+            p {
+                font-size: 19px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <a href="index.html">
-        <svg viewBox="0 0 44 56"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2.5">
-            <path d="M2 19 L12 3 L22 19 L33 3 L42 19 V54 H2 Z M2 19 H42"/>
-        </svg>
-        estrelax Mobile
-    </a>
-</header>
+    <header>
+        <a class="logo" href="index.html">
 
-<main>
+            <svg viewBox="0 0 44 54"
+                 xmlns="http://www.w3.org/2000/svg">
 
-<section class="hero">
-    <h1>estrelax Mobile</h1>
-    <h2>Linux en tu bolsillo :D</h2>
-    <p>Solo para celulares y tablets</p>
-    <p>Todavía estamos creando estrelax Mobile.</p>
-</section>
+                <g fill="none"
+                   stroke="black"
+                   stroke-width="2.4">
 
-<section class="info">
+                    <rect x="3" y="19"
+                          width="38" height="32"/>
 
-    <h2>¿qué es estrelax Mobile?</h2>
+                    <path d="M3 19 L12.5 3 L22 19
+                             L31.5 3 L41 19"/>
 
-    <p>estrelax Mobile es un proyecto de sistema operativo
-    Linux para celulares y tablets basado en postmarketOS.</p>
+                </g>
 
-    <h2>¿para qué sirve?</h2>
+            </svg>
 
-    <p>Su objetivo es revivir dispositivos móviles antiguos
-    y ofrecer una alternativa a Android.</p>
+            estrelaxOS
 
-    <h2>¿quiénes son los fundadores?</h2>
+        </a>
+    </header>
 
-    <p>Bernard Silva y Nicolas.</p>
+    <main>
 
-    <h2>¿está disponible?</h2>
+        <h1>descarga estrelax mobile :D</h1>
 
-    <p>Todavía está en desarrollo y no existen imágenes
-    oficiales de descarga.</p>
+        <div class="contenido">
 
-</section>
+            <section>
 
-<h2>dispositivos candidatos</h2>
+                <h2>¿qué es estrelax mobile?</h2>
 
-<p>Estos dispositivos son candidatos para futuras pruebas.
-Su compatibilidad con estrelax Mobile todavía no está confirmada.</p>
+                <p>
+                    estrelax mobile es una distribución
+                    linux basada en postmarketOS
+                    con KDE Plasma Mobile.
+                </p>
 
-<input type="search"
-       id="buscador"
-       placeholder="Buscar celular o tablet..."
-       aria-label="Buscar dispositivo">
-<div class="dispositivos" id="catalogo"></div>
+            </section>
 
-<script>
-const catalogo = {
-    "Samsung": [
-        "Galaxy S3",
-        "Galaxy S4",
-        "Galaxy S4 Mini",
-        "Galaxy S5",
-        "Galaxy S6",
-        "Galaxy S7",
-        "Galaxy S8",
-        "Galaxy S9",
-        "Galaxy S10",
-        "Galaxy S20",
-        "Galaxy S21",
-        "Galaxy S22",
-        "Galaxy S23",
-        "Galaxy S24",
-        "Galaxy S25",
-        "Galaxy S26",
-        "Galaxy J1",
-        "Galaxy J2",
-        "Galaxy J2 Prime",
-        "Galaxy J3",
-        "Galaxy J4",
-        "Galaxy J5",
-        "Galaxy J6",
-        "Galaxy J7",
-        "Galaxy J7 Prime",
-        "Galaxy J8",
-        "Galaxy A3",
-        "Galaxy A5",
-        "Galaxy A7",
-        "Galaxy A8",
-        "Galaxy A10",
-        "Galaxy A11",
-        "Galaxy A12",
-        "Galaxy A13",
-        "Galaxy A14",
-        "Galaxy A15",
-        "Galaxy A16",
-        "Galaxy A20",
-        "Galaxy A21",
-        "Galaxy A22",
-        "Galaxy A23",
-        "Galaxy A30",
-        "Galaxy A31",
-        "Galaxy A32",
-        "Galaxy A50",
-        "Galaxy A51",
-        "Galaxy A52",
-        "Galaxy A53",
-        "Galaxy A54",
-        "Galaxy A55",
-        "Galaxy A56",
-        "Galaxy Note 2",
-        "Galaxy Note 3",
-        "Galaxy Note 4",
-        "Galaxy Note 5",
-        "Galaxy Note 8",
-        "Galaxy Note 9",
-        "Galaxy Note 10",
-        "Galaxy Note 20",
-        "Galaxy Core Prime",
-        "Galaxy Grand Prime",
-        "Galaxy Tab 2 7.0",
-        "Galaxy Tab 2 10.1",
-        "Galaxy Tab 3",
-        "Galaxy Tab 4",
-        "Galaxy Tab A",
-        "Galaxy Tab A7",
-        "Galaxy Tab A8",
-        "Galaxy Tab A9",
-        "Galaxy Tab S",
-        "Galaxy Tab S2",
-        "Galaxy Tab S3",
-        "Galaxy Tab S4",
-        "Galaxy Tab S5e",
-        "Galaxy Tab S6",
-        "Galaxy Tab S7",
-        "Galaxy Tab S8",
-        "Galaxy Tab S9",
-        "Galaxy Tab S10"
-    ],
+            <section>
 
-    "Redmi": [
-        "Redmi 1",
-        "Redmi 1S",
-        "Redmi 2",
-        "Redmi 3",
-        "Redmi 3S",
-        "Redmi 4",
-        "Redmi 4A",
-        "Redmi 4X",
-        "Redmi 4 Prime",
-        "Redmi 5",
-        "Redmi 5A",
-        "Redmi 5 Plus",
-        "Redmi 6",
-        "Redmi 6A",
-        "Redmi 7",
-        "Redmi 7A",
-        "Redmi 8",
-        "Redmi 8A",
-        "Redmi 9",
-        "Redmi 9A",
-        "Redmi 9C",
-        "Redmi 10",
-        "Redmi 10A",
-        "Redmi 10C",
-        "Redmi 12",
-        "Redmi 12C",
-        "Redmi 13",
-        "Redmi 13C",
-        "Redmi 14C",
-        "Redmi 15",
-        "Redmi Note",
-        "Redmi Note 2",
-        "Redmi Note 3",
-        "Redmi Note 4",
-        "Redmi Note 5",
-        "Redmi Note 6 Pro",
-        "Redmi Note 7",
-        "Redmi Note 8",
-        "Redmi Note 9",
-        "Redmi Note 10",
-        "Redmi Note 11",
-        "Redmi Note 12",
-        "Redmi Note 13",
-        "Redmi Note 14",
-        "Redmi Note 15",
-        "Redmi K20",
-        "Redmi K30",
-        "Redmi K40",
-        "Redmi K50",
-        "Redmi K60",
-        "Redmi K70",
-        "Redmi K80",
-        "Redmi Pad",
-        "Redmi Pad SE",
-        "Redmi Pad Pro"
-    ],
+                <h2>estrelax mobile 1.0 Preview</h2>
 
-    "PINE64": [
-        "PinePhone",
-        "PinePhone Pro",
-        "PineTab",
-        "PineTab 2",
-        "PineTab-V"
-    ]
-};
+                <a class="boton"
+                   href="https://github.com/ivabena1-arch/estrelax-moblie/releases/download/v1.0-preview/estrelax-mobile-1.0-amd64.img.gz">
+                    descargar
+                </a>
 
-const contenedor = document.getElementById("catalogo");
+                <p class="informacion">
+                    AMD64 / x86_64
+                    <br>
+                    1,52 GB · IMG.GZ
+                </p>
 
-Object.entries(catalogo).forEach(([marca, modelos]) => {
-    modelos.forEach(modelo => {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "dispositivo";
+                <a class="boton secundario"
+                   href="https://github.com/ivabena1-arch/estrelax-moblie/releases/tag/v1.0-preview">
+                    ver en github
+                </a>
 
-        const titulo = document.createElement("h3");
-        titulo.textContent = modelo;
+                <a class="boton secundario"
+                   href="https://github.com/ivabena1-arch/estrelax-moblie/releases/download/v1.0-preview/SHA256SUMS">
+                    verificar descarga
+                </a>
 
-        const fabricante = document.createElement("p");
-        fabricante.textContent = "Marca: " + marca;
+            </section>
 
-        const estado = document.createElement("p");
-        estado.className = "estado";
-        estado.textContent = "Compatibilidad por verificar";
+            <section>
 
-        const boton = document.createElement("button");
-        boton.textContent = "descarga no disponible";
-        boton.disabled = true;
+                <h2>información del sistema</h2>
 
-        tarjeta.append(titulo, fabricante, estado, boton);
-        contenedor.appendChild(tarjeta);
-    });
-});
-</script>
+                <p>
+                    versión 1.0 Preview
+                    <br><br>
+                    KDE Plasma Mobile
+                    <br><br>
+                    arquitectura AMD64
+                    <br><br>
+                    basado en postmarketOS
+                </p>
 
-<p id="sin-resultados" hidden>
-No se encontraron dispositivos.
-</p>
+            </section>
 
-<br><br>
+        </div>
 
-<a class="boton"
-href="https://wiki.postmarketos.org/wiki/Devices"
-target="_blank" rel="noopener noreferrer">
-consultar dispositivos de postmarketOS
-</a>
+        <div class="aviso">
+            esta versión es experimental.
+            está destinada a computadoras AMD64
+            y máquinas virtuales.
+            <br>
+            todavía no está disponible para celulares ARM64.
+            el arranque en hardware físico no está verificado.
+        </div>
 
-<br><br>
+    </main>
 
-<a class="boton" href="index.html">
-volver a estrelaxOS
-</a>
+    <footer>
 
-</main>
+        <a href="index.html">
+            volver al inicio
+        </a>
 
-<footer>
-    <h2>estrelax Mobile</h2>
-    <p>Creado por Bernard Silva y Nicolas.</p>
-    <a href="forum.html?v=4">foro de estrelaxOS</a>
-    <p>¿tienes alguna duda?</p>
-    <a href="mailto:ivabena1@gmail.com">
-        ivabena1@gmail.com
-    </a>
-</footer>
+        <a href="forum.html">
+            foro de estrelaxOS
+        </a>
 
-<script>
-const buscador = document.getElementById("buscador");
-const dispositivos = document.querySelectorAll(".dispositivo");
-const sinResultados = document.getElementById("sin-resultados");
+        <br>
 
-buscador.addEventListener("input", function () {
-    const texto = buscador.value.toLowerCase().trim();
-    let encontrados = 0;
+        ¿tienes alguna duda? contáctanos a
 
-    dispositivos.forEach(function (dispositivo) {
-        const coincide = dispositivo.textContent
-            .toLowerCase()
-            .includes(texto);
+        <a href="mailto:estrelaxossupport@gmail.com">
+            estrelaxossupport@gmail.com
+        </a>
 
-        dispositivo.hidden = !coincide;
-
-        if (coincide) {
-            encontrados++;
-        }
-    });
-
-    sinResultados.hidden = encontrados !== 0;
-});
-</script>
+    </footer>
 
 </body>
 </html>
