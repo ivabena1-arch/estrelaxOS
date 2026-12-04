@@ -649,51 +649,91 @@
 
 <script>
 
-    // Fecha oficial de lanzamiento (hora de Chile)
-    const lanzamientoUniversal = new Date(
+  <!-- CONTADOR UNIVERSAL EDITION -->
+
+<div style="border: 2px solid black; padding: 25px; text-align: center; margin: 20px 0;">
+
+    <h3 id="estado-universal" style="color: #d97706;">
+        próximamente
+    </h3>
+
+    <h3>tiempo restante para el lanzamiento</h3>
+
+    <div id="contador-universal"
+         style="font-size: 38px; font-weight: bold; font-family: monospace;">
+        calculando...
+    </div>
+
+    <p>5 de diciembre de 2026</p>
+
+    <button id="espera-universal" class="boton" disabled>
+        próximamente
+    </button>
+
+    <a id="descarga-universal"
+       class="boton"
+       href="https://mega.nz/file/mXIS1B5D#BcthSb78dQKp3xsEvLC5CdkS2S8A1u5u1F2k-iIBKXc"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display: none;">
+
+        descargar Universal Edition 5.0
+
+    </a>
+
+</div>
+
+<script>
+(function () {
+
+    const lanzamiento = new Date(
         "2026-12-05T06:15:00-03:00"
     ).getTime();
 
-    function actualizarContadorUniversal() {
+    function actualizarContador() {
 
-        const restante = lanzamientoUniversal - Date.now();
+        const restante = lanzamiento - Date.now();
+
+        const contador = document.getElementById("contador-universal");
+        const estado = document.getElementById("estado-universal");
+        const espera = document.getElementById("espera-universal");
+        const descarga = document.getElementById("descarga-universal");
 
         if (restante <= 0) {
 
-            document.getElementById("contador-universal").textContent =
-                "¡Ya disponible!";
+            contador.textContent = "¡Ya disponible!";
+            contador.style.fontSize = "30px";
 
-            document.getElementById("estado-universal").textContent =
-                "disponible";
+            estado.textContent = "disponible";
+            estado.style.color = "green";
 
-            document.getElementById("estado-universal").style.color =
-                "green";
-
-            document.getElementById("espera-universal").style.display =
-                "none";
-
-            document.getElementById("descarga-universal").style.display =
-                "inline-block";
+            espera.style.display = "none";
+            descarga.style.display = "inline-block";
 
             return;
         }
 
         const total = Math.ceil(restante / 1000);
+
         const horas = Math.floor(total / 3600);
         const minutos = Math.floor((total % 3600) / 60);
         const segundos = total % 60;
 
-        document.getElementById("contador-universal").textContent =
+        contador.textContent =
             String(horas).padStart(2, "0") + ":" +
             String(minutos).padStart(2, "0") + ":" +
             String(segundos).padStart(2, "0");
     }
 
-    actualizarContadorUniversal();
+    actualizarContador();
 
-    setInterval(actualizarContadorUniversal, 1000);
+    setInterval(actualizarContador, 1000);
 
+})();
 </script>
+
+<!-- FIN DEL CONTADOR -->  
+
     
 </section>
     
