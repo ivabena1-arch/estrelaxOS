@@ -615,8 +615,44 @@
 
 <script>
 
-    // Contador de 12 horas
-    const lanzamientoUniversal = Date.now() + (12 * 60 * 60 * 1000);
+    <div style="border: 2px solid black; padding: 25px; text-align: center; margin: 20px 0;">
+
+    <h3 id="estado-universal" style="color: #d97706;">
+        próximamente
+    </h3>
+
+    <h3>tiempo restante para el lanzamiento</h3>
+
+    <div id="contador-universal"
+         style="font-size: 38px; font-weight: bold; font-family: monospace;">
+        12:00:00
+    </div>
+
+    <p>5 de diciembre de 2026</p>
+
+    <button id="espera-universal" class="boton" disabled>
+        próximamente
+    </button>
+
+    <a id="descarga-universal"
+       class="boton"
+       href="https://mega.nz/file/mXIS1B5D#BcthSb78dQKp3xsEvLC5CdkS2S8A1u5u1F2k-iIBKXc"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display: none;">
+
+        descargar Universal Edition 5.0
+
+    </a>
+
+</div>
+
+<script>
+
+    // Fecha oficial de lanzamiento (hora de Chile)
+    const lanzamientoUniversal = new Date(
+        "2026-12-05T06:15:00-03:00"
+    ).getTime();
 
     function actualizarContadorUniversal() {
 
