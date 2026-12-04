@@ -11,7 +11,7 @@
     <meta name="robots" content="index, follow">
 
     <meta name="description"
-          content="Descarga las versiones oficiales de estrelaxOS, estrelaxOS Gaming Edition y estrelaxOS Education Edition.">
+          content="Descarga las versiones oficiales de estrelaxOS, Gaming Edition, Education Edition, Developer Edition y Universal Edition.">
 
     <title>versiones - estrelaxOS</title>
 
@@ -102,12 +102,40 @@
             color: white;
         }
 
+        .boton:disabled {
+            background: #eeeeee;
+            color: #777777;
+            cursor: not-allowed;
+        }
+
         .aviso {
             border: 2px solid black;
             padding: 18px;
             margin-top: 25px;
             background: white;
             color: black;
+        }
+
+        .lanzamiento {
+            border: 2px solid black;
+            padding: 25px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .fecha {
+            font-size: 26px !important;
+            font-weight: bold;
+        }
+
+        .disponible {
+            color: green;
+            font-weight: bold;
+        }
+
+        .proximamente {
+            color: #d97706;
+            font-weight: bold;
         }
 
         footer {
@@ -156,88 +184,99 @@
     <p>versiones de nuestro sistema operativo :D</p>
 
 </header>
-<section style="border: 2px solid black; padding: 25px; margin: 20px 0;">
 
-    <h2>estrelaxOS Developer Edition</h2>
+<main>
 
-    <p style="color: green; font-weight: bold;">
-    disponible
-    </p>
+    <!-- DEVELOPER EDITION -->
 
-    <p>
-        Sistema operativo diseñado especialmente para
-        programadores y desarrolladores de software.
-        Basado en Debian 13 Trixie, con un entorno de
-        escritorio KDE Plasma.
-    </p>
+    <section class="version">
 
-    <div style="border: 2px solid black; padding: 20px; text-align: center; margin: 20px 0;">
+        <h2>estrelaxOS Developer Edition</h2>
 
-        <h3>fecha de lanzamiento oficial</h3>
-
-        <p style="font-size: 26px; font-weight: bold;">
-            3 de diciembre de 2026
+        <p class="disponible">
+            disponible
         </p>
 
-         <p>¡Ya puedes descargar estrelaxOS Developer Edition!</p>
+        <p>
+            Sistema operativo diseñado especialmente para
+            programadores y desarrolladores de software.
+            Basado en Debian 13 Trixie, con un entorno de
+            escritorio KDE Plasma.
+        </p>
 
-    </div>
+        <div class="lanzamiento">
 
-    <h3>características</h3>
+            <h3>fecha de lanzamiento oficial</h3>
 
-    <ul>
-        <li>Debian 13 Trixie</li>
-        <li>KDE Plasma 6.3.6</li>
-        <li>Python 3 incluido</li>
-        <li>Nano incluido</li>
-        <li>Git incluido</li>
-        <li>GCC y G++ incluidos</li>
-        <li>CMake incluido</li>
-        <li>Instalador de Visual Studio Code</li>
-        <li>estrelaxOS Hello incluido</li>
-        <li>Fastfetch personalizado</li>
-        <li>Menú de arranque personalizado</li>
-        <li>Fondo de pantalla personalizado</li>
-        <li>Tienda de aplicaciones Discover</li>
-        <li>Soporte técnico integrado</li>
-    </ul>
+            <p class="fecha">
+                3 de diciembre de 2026
+            </p>
 
-    <h3>información de la versión</h3>
+            <p>
+                ¡Ya puedes descargar estrelaxOS Developer Edition!
+            </p>
 
-    <p><strong>Versión:</strong> 1.0 (v3)</p>
+        </div>
 
-    <p><strong>Base:</strong> Debian 13 Trixie</p>
+        <h3>características</h3>
 
-    <p><strong>Arquitectura:</strong> x86_64 (64 bits)</p>
+        <ul>
+            <li>Debian 13 Trixie.</li>
+            <li>KDE Plasma 6.3.6.</li>
+            <li>Python 3 incluido.</li>
+            <li>Nano incluido.</li>
+            <li>Git incluido.</li>
+            <li>GCC y G++ incluidos.</li>
+            <li>CMake incluido.</li>
+            <li>Instalador de Visual Studio Code.</li>
+            <li>estrelaxOS Hello incluido.</li>
+            <li>Fastfetch personalizado.</li>
+            <li>Menú de arranque personalizado.</li>
+            <li>Fondo de pantalla personalizado.</li>
+            <li>Tienda de aplicaciones Discover.</li>
+            <li>Soporte técnico integrado.</li>
+        </ul>
 
-    <p><strong>Kernel:</strong> Linux 6.12.118</p>
+        <h3>información de la versión</h3>
 
-    <p><strong>Escritorio:</strong> KDE Plasma 6.3.6</p>
+        <p><strong>Versión:</strong> 1.0 (v3)</p>
 
-    <p><strong>Tamaño:</strong> aproximadamente 3,30 GiB</p>
+        <p><strong>Base:</strong> Debian 13 Trixie</p>
 
-    <p><strong>Formato:</strong> ISO</p>
+        <p><strong>Arquitectura:</strong> x86_64 (64 bits)</p>
 
-    <a class="boton"
-   href="https://mega.nz/file/2DRDRCBD#Stq1lvi1jq1mF8jT_NQFmteTVHNqMeTPFJB5aU11wqc"
-   target="_blank"
-   rel="noopener noreferrer">
+        <p><strong>Kernel:</strong> Linux 6.12.118</p>
 
-    descargar Developer Edition 1.0
+        <p><strong>Escritorio:</strong> KDE Plasma 6.3.6</p>
 
-</a>
+        <p><strong>Tamaño:</strong> aproximadamente 3,30 GiB</p>
 
-    <a class="boton" href="support.html">
-        soporte técnico
-    </a>
+        <p><strong>Formato:</strong> ISO</p>
 
-</section>
+        <a class="boton"
+           href="https://mega.nz/file/2DRDRCBD#Stq1lvi1jq1mF8jT_NQFmteTVHNqMeTPFJB5aU11wqc"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            descargar Developer Edition 1.0
+
+        </a>
+
+        <a class="boton" href="support.html">
+            soporte técnico
+        </a>
+
+    </section>
+
 
     <!-- VERSION 1.0 -->
 
     <section class="version">
 
-        <h2>estrelaxOS 1.0 (no recomendado para gamers ni estudiantes)</h2>
+        <h2>
+            estrelaxOS 1.0
+            (no recomendado para gamers ni estudiantes)
+        </h2>
 
         <p>
             <strong>Tipo:</strong> Distribución GNU/Linux
@@ -256,7 +295,8 @@
         </p>
 
         <p>
-            <strong>Estado:</strong> Disponible
+            <strong>Estado:</strong>
+            <span class="disponible">Disponible</span>
         </p>
 
         <p>
@@ -274,6 +314,7 @@
         </a>
 
     </section>
+
 
     <!-- GAMING EDITION 0.2 -->
 
@@ -313,11 +354,13 @@
         </p>
 
         <p>
-            <strong>Estado:</strong> Disponible (Beta)
+            <strong>Estado:</strong>
+            <span class="disponible">Disponible (Beta)</span>
         </p>
 
         <p>
             <strong>Fecha de lanzamiento:</strong>
+
             <time datetime="2026-11-29">
                 29 de noviembre de 2026
             </time>
@@ -342,8 +385,6 @@
             <li>OBS Studio.</li>
         </ul>
 
-        <!-- DESCARGA GAMING EDITION -->
-
         <a class="boton"
            href="https://mega.nz/file/ikgTyK5B#WIO5TtEnIL3SzMqDL727gLCx7VmbCsQP8Gedk-Koqz0"
            target="_blank"
@@ -352,8 +393,6 @@
             descargar Gaming Edition 0.2
 
         </a>
-
-        <!-- AVISO DE ARRANQUE -->
 
         <div class="aviso">
 
@@ -388,7 +427,8 @@
 
     </section>
 
-    <!-- EDUCATION EDITION 1.0 -->
+
+    <!-- EDUCATION EDITION 3.0 -->
 
     <section class="version">
 
@@ -431,13 +471,12 @@
 
         <p>
             <strong>Estado:</strong>
-            <span style="color: green;">
-                Disponible
-            </span>
+            <span class="disponible">Disponible</span>
         </p>
 
         <p>
             <strong>Fecha de lanzamiento:</strong>
+
             <time datetime="2026-11-30">
                 30 de noviembre de 2026
             </time>
@@ -512,14 +551,12 @@
             <li>Pendrive de 8 GB para la instalación.</li>
         </ul>
 
-        <!-- DESCARGA EDUCATION EDITION -->
-
         <a class="boton"
            href="https://mega.nz/file/TswhVRYB#sgLkmSEmURJEmOBwSXoICIs17bnyrersB9OJ6M_11c8"
            target="_blank"
            rel="noopener noreferrer">
 
-            descargar Education Edition 1.0
+            descargar Education Edition
 
         </a>
 
@@ -551,128 +588,164 @@
         </div>
 
     </section>
-<section class="version">
 
-    <h2>estrelaxOS Universal Edition 5.0 (recomandado para los que vienen de windows 7 11 xp y 10)</h2>
 
-    <p style="color: #d97706;">
-        próximamente
-    </p>
+    <!-- UNIVERSAL EDITION 5.0 -->
 
-    <p>
-        Sistema operativo basado en Arch Linux,
-        diseñado para el uso cotidiano, estudiantes,
-        desarrolladores y jugadores.
-    </p>
+    <section class="version">
 
-    <h3>Características</h3>
+        <h2>
+            estrelaxOS Universal Edition 5.0
+            (recomendado para los que vienen de Windows XP, 7, 10 y 11)
+        </h2>
 
-    <ul>
-        <li>Escritorios GNOME y KDE Plasma.</li>
-        <li>Instalador gráfico Calamares.</li>
-        <li>Fastfetch personalizado.</li>
-        <li>Arquitectura x86_64.</li>
-        <li>ISO de 3,1 GB.</li>
-        <li>contraseña live estrelax<li>
-    </ul>
+        <p class="proximamente">
+            próximamente
+        </p>
 
-    <p>
-        <strong>Fecha de lanzamiento:</strong>
-        5 de diciembre de 2026.
-    </p>
+        <p>
+            Sistema operativo basado en Arch Linux,
+            diseñado para el uso cotidiano, estudiantes,
+            desarrolladores y jugadores.
+        </p>
 
-    <div style="border: 2px solid black; padding: 25px; text-align: center; margin: 20px 0;">
+        <div class="lanzamiento">
 
-    <h3 id="estado-universal" style="color: #d97706;">
-        próximamente
-    </h3>
+            <h3>fecha de lanzamiento oficial</h3>
 
-    <h3>tiempo restante para el lanzamiento</h3>
+            <p class="fecha">
 
-    <div id="contador-universal"
-         style="font-size: 38px; font-weight: bold; font-family: monospace;">
-        12:00:00
-    </div>
+                <time datetime="2026-12-05">
+                    5 de diciembre de 2026
+                </time>
 
-    <p>5 de diciembre de 2026</p>
+            </p>
 
-    <button id="espera-universal" class="boton" disabled>
-        próximamente
-    </button>
+            <p>¡Muy pronto podrás descargarlo!</p>
 
-    <a id="descarga-universal"
-       class="boton"
-       href="https://mega.nz/file/mXIS1B5D#BcthSb78dQKp3xsEvLC5CdkS2S8A1u5u1F2k-iIBKXc"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="display: none;">
+        </div>
 
-        descargar Universal Edition 5.0
+        <h3>características</h3>
 
-    </a>
+        <ul>
+            <li>Base Arch Linux.</li>
+            <li>Escritorio GNOME.</li>
+            <li>Escritorio KDE Plasma.</li>
+            <li>Instalador gráfico Calamares.</li>
+            <li>Fastfetch personalizado.</li>
+            <li>Menú de arranque personalizado.</li>
+            <li>Pantalla de inicio de sesión personalizada.</li>
+            <li>Fondo de pantalla oficial.</li>
+            <li>LibreOffice.</li>
+            <li>Firefox.</li>
+            <li>VLC Media Player.</li>
+            <li>Python 3.</li>
+            <li>Git.</li>
+            <li>Actualizaciones Rolling Release.</li>
+        </ul>
 
-</div>
+        <h3>información de la versión</h3>
 
-<script>
+        <p><strong>Versión:</strong> 5.0</p>
 
-    <div style="border: 2px solid black; padding: 25px; text-align: center; margin: 20px 0;">
+        <p><strong>Base:</strong> Arch Linux</p>
 
-    <h3 id="estado-universal" style="color: #d97706;">
-        próximamente
-    </h3>
+        <p><strong>Arquitectura:</strong> x86_64 (64 bits)</p>
 
-    <h3>tiempo restante para el lanzamiento</h3>
+        <p><strong>Escritorios:</strong> GNOME y KDE Plasma</p>
 
-    <div id="contador-universal"
-         style="font-size: 38px; font-weight: bold; font-family: monospace;">
-        12:00:00
-    </div>
+        <p><strong>Instalador:</strong> Calamares</p>
 
-    <p>5 de diciembre de 2026</p>
+        <p><strong>Tamaño aproximado:</strong> 3,1 GB</p>
 
-    <button id="espera-universal" class="boton" disabled>
-        próximamente
-    </button>
-             
-    <div style="border: 2px solid black; padding: 25px; text-align: center; margin: 20px 0;">
+        <p><strong>Formato:</strong> ISO</p>
 
-    <h3 style="color: #d97706;">
-        próximamente
-    </h3>
+        <div class="aviso">
 
-    <h3>fecha de lanzamiento oficial</h3>
+            <h3>contraseña Live</h3>
 
-    <p style="font-size: 30px; font-weight: bold;">
-        5 de diciembre de 2026
-    </p>
+            <p>
+                Si quieres probar estrelaxOS Universal Edition
+                antes de instalarlo, utiliza las siguientes
+                credenciales:
+            </p>
 
-    <p>¡Mañana podrás descargarlo!</p>
+            <p>
+                <strong>Usuario:</strong> estrelax
+            </p>
 
-    <button class="boton" disabled>
-        próximamente
-    </button>
+            <p>
+                <strong>Contraseña Live:</strong> estrelax
+            </p>
 
-</div>
-   
-    <h3 id="estado-universal" style="color: #d97706;">
-        próximamente
-    </h3>
+            <p>
+                Esta contraseña es exclusiva del modo Live.
+                Durante la instalación podrás crear tu propio
+                usuario y contraseña.
+            </p>
 
-    <h3>tiempo restante para el lanzamiento</h3>
+        </div>
 
-    <div id="contador-universal"
-         style="font-size: 38px; font-weight: bold; font-family: monospace;">
-        calculando...
-    </div>
+        <h3>requisitos recomendados</h3>
 
-    <p>5 de diciembre de 2026</p>
+        <ul>
+            <li>Procesador de 64 bits.</li>
+            <li>4 GB de memoria RAM.</li>
+            <li>40 GB de almacenamiento.</li>
+            <li>Pendrive de 8 GB para la instalación.</li>
+        </ul>
 
-    <button id="espera-universal" class="boton" disabled>
-        próximamente
-    </button> 
-             
-</section>
-    
+        <!-- ACTIVAR DESCARGA EL 5 DE DICIEMBRE -->
+
+        <button class="boton" disabled>
+            próximamente
+        </button>
+
+        <!--
+        <a class="boton"
+           href="https://mega.nz/file/mXIS1B5D#BcthSb78dQKp3xsEvLC5CdkS2S8A1u5u1F2k-iIBKXc"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            descargar Universal Edition 5.0
+
+        </a>
+        -->
+
+        <a class="boton" href="support.html">
+
+            soporte técnico
+
+        </a>
+
+        <div class="aviso">
+
+            <strong>⚠️ información de instalación:</strong>
+
+            <p>
+                Puedes probar estrelaxOS Universal Edition
+                en modo Live antes de instalarlo.
+            </p>
+
+            <p>
+                Realiza una copia de seguridad de tus archivos
+                antes de instalar el sistema operativo.
+            </p>
+
+            <p>
+                La instalación fue probada en QEMU.
+                La compatibilidad puede variar dependiendo
+                del hardware de tu computador.
+            </p>
+
+            <p>
+                ¡Disfruta de estrelaxOS Universal Edition! :D
+            </p>
+
+        </div>
+
+    </section>
+
 </main>
 
 <footer>
