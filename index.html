@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,7 +16,6 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-
         #descargas {
             background: white;
             color: black;
@@ -81,6 +81,33 @@
             background: black;
             color: white;
         }
+
+        /* SELECTOR DE IDIOMAS */
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .language-selector button {
+            width: 42px;
+            height: 38px;
+            background: white;
+            color: black;
+            border: 2px solid black;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .language-selector button:hover,
+        .language-selector button.active {
+            background: black;
+            color: white;
+        }
     </style>
 </head>
 
@@ -100,35 +127,37 @@
 
 <main>
 
-    <h1>descarga nuestra distribución linux :D</h1>
+    <h1 data-i18n="title">descarga nuestra distribución linux :D</h1>
 
     <div class="columns">
 
         <section class="about">
 
-            <h2>¿qué es estrelaxOS?</h2>
+            <h2 data-i18n="about">¿qué es estrelaxOS?</h2>
 
-            <p>
+            <p data-i18n="aboutText">
                 estrelaxOS es una distribución de Linux chilena.
                 Nuestra versión 1.0 está basada en Ubuntu y
                 Gaming Edition 0.2 está basada en CachyOS
                 (Arch Linux).
             </p>
 
-            <h2>¿para qué sirve estrelaxOS?</h2>
+            <h2 data-i18n="purpose">¿para qué sirve estrelaxOS?</h2>
 
-            <p>
+            <p data-i18n="purposeText">
                 Está diseñado para jugar y revivir
                 computadoras del año 2013.
             </p>
 
-            <h2>¿quién fue el fundador?</h2>
+            <h2 data-i18n="founder">¿quién fue el fundador?</h2>
 
-            <p>El fundador fue Bernard Silva.</p>
+            <p data-i18n="founderText">
+                El fundador fue Bernard Silva.
+            </p>
 
-            <h2>¿es fácil instalar estrelaxOS?</h2>
+            <h2 data-i18n="installation">¿es fácil instalar estrelaxOS?</h2>
 
-            <p>
+            <p data-i18n="installationText">
                 Está diseñado para tener una instalación sencilla.
             </p>
 
@@ -137,30 +166,33 @@
         <section class="actions">
 
             <button class="big download"
-                onclick="document.getElementById('descargas').showModal()">
+                onclick="document.getElementById('descargas').showModal()"
+                data-i18n="download">
                 descargar
             </button>
 
-            <p>
+            <p data-i18n="available">
                 ¡ya disponible estrelaxOS!
             </p>
 
             <a class="big donate"
                href="https://www.flow.cl/btn.php?token=s6e139b2f71a3bddc4fef63ba34413fd19502fe1"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               data-i18n="donate">
                 dónanos :D
             </a>
 
-            <button onclick="window.location.href='wallpapers.html'">
+            <button onclick="window.location.href='wallpapers.html'"
+                data-i18n="wallpapers">
                 publicar fondo de pantalla
             </button>
-            
+
         </section>
 
         <section class="founders">
 
-            creado por el fundador
+            <span data-i18n="created">creado por el fundador</span>
 
             <div class="signature">
                 bernard silva
@@ -174,20 +206,20 @@
 
 <footer>
 
-    <a href="versions.html">
+    <a href="versions.html" data-i18n="versions">
         versiones de estrelaxOS
     </a>
 
-    <a href="support.html">
+    <a href="support.html" data-i18n="support">
         soporte de estrelaxOS
     </a>
 
-    <a href="forum.html?v=4">
+    <a href="forum.html?v=4" data-i18n="forum">
         foro de estrelaxOS
     </a>
 
     <div>
-        ¿tienes alguna duda? contáctanos a
+        <span data-i18n="question">¿tienes alguna duda? contáctanos a</span>
         <br>
 
         <a href="mailto:estrelaxossupport@gmail.com">
@@ -199,14 +231,14 @@
 
 <dialog id="descargas">
 
-    <h2>elige tu sistema operativo</h2>
+    <h2 data-i18n="choose">elige tu sistema operativo</h2>
 
     <button class="opcion"
         onclick="window.location.href='versions.html'">
         estrelaxOS
     </button>
 
-    <p>
+    <p data-i18n="computer">
         Solo para laptops y computadoras.
         Consulta las versiones disponibles.
     </p>
@@ -216,24 +248,28 @@
         estrelax Mobile
     </button>
 
-    <p>Solo para celulares y tablets</p>
+    <p data-i18n="mobile">
+        Solo para celulares y tablets
+    </p>
 
     <hr>
 
-    <h3>¿problemas al arrancar?</h3>
+    <h3 data-i18n="problems">¿problemas al arrancar?</h3>
 
-    <p>
+    <p data-i18n="problemsText">
         Si estrelaxOS tarda demasiado en iniciar,
         muestra una pantalla negra o se queda cargando,
         consulta nuestras instrucciones.
     </p>
 
-    <a class="boton-soporte" href="soporte.html">
+    <a class="boton-soporte" href="soporte.html"
+       data-i18n="fix">
         solucionar problemas de arranque
     </a>
 
     <button class="cerrar"
-        onclick="document.getElementById('descargas').close()">
+        onclick="document.getElementById('descargas').close()"
+        data-i18n="close">
         cerrar
     </button>
 
@@ -259,9 +295,168 @@
     text-decoration: none;
     text-align: center;
     box-sizing: border-box;
-">
+"
+   data-i18n="promise">
     siempre haremos estas promesas :D
 </a>
+
+<!-- SELECTOR DE IDIOMAS AL FINAL DE LA PÁGINA -->
+
+<div class="language-selector" aria-label="Seleccionar idioma">
+
+    <button type="button" class="active"
+        onclick="changeLanguage('es')"
+        aria-label="Español">
+        ES
+    </button>
+
+    <button type="button"
+        onclick="changeLanguage('pt')"
+        aria-label="Português">
+        PT
+    </button>
+
+    <button type="button"
+        onclick="changeLanguage('en')"
+        aria-label="English">
+        EN
+    </button>
+
+</div>
+
+<script>
+
+const translations = {
+
+    es: {
+        title: "descarga nuestra distribución linux :D",
+        about: "¿qué es estrelaxOS?",
+        aboutText: "estrelaxOS es una distribución de Linux chilena. Nuestra versión 1.0 está basada en Ubuntu y Gaming Edition 0.2 está basada en CachyOS (Arch Linux).",
+        purpose: "¿para qué sirve estrelaxOS?",
+        purposeText: "Está diseñado para jugar y revivir computadoras del año 2013.",
+        founder: "¿quién fue el fundador?",
+        founderText: "El fundador fue Bernard Silva.",
+        installation: "¿es fácil instalar estrelaxOS?",
+        installationText: "Está diseñado para tener una instalación sencilla.",
+        download: "descargar",
+        available: "¡ya disponible estrelaxOS!",
+        donate: "dónanos :D",
+        wallpapers: "publicar fondo de pantalla",
+        created: "creado por el fundador",
+        versions: "versiones de estrelaxOS",
+        support: "soporte de estrelaxOS",
+        forum: "foro de estrelaxOS",
+        question: "¿tienes alguna duda? contáctanos a",
+        choose: "elige tu sistema operativo",
+        computer: "Solo para laptops y computadoras. Consulta las versiones disponibles.",
+        mobile: "Solo para celulares y tablets",
+        problems: "¿problemas al arrancar?",
+        problemsText: "Si estrelaxOS tarda demasiado en iniciar, muestra una pantalla negra o se queda cargando, consulta nuestras instrucciones.",
+        fix: "solucionar problemas de arranque",
+        close: "cerrar",
+        promise: "siempre haremos estas promesas :D"
+    },
+
+    pt: {
+        title: "baixe nossa distribuição Linux :D",
+        about: "o que é estrelaxOS?",
+        aboutText: "estrelaxOS é uma distribuição Linux chilena. Nossa versão 1.0 é baseada no Ubuntu e a Gaming Edition 0.2 é baseada no CachyOS (Arch Linux).",
+        purpose: "para que serve o estrelaxOS?",
+        purposeText: "Foi desenvolvido para jogar e dar vida nova a computadores de 2013.",
+        founder: "quem foi o fundador?",
+        founderText: "O fundador foi Bernard Silva.",
+        installation: "é fácil instalar o estrelaxOS?",
+        installationText: "Foi desenvolvido para ter uma instalação simples.",
+        download: "baixar",
+        available: "estrelaxOS já está disponível!",
+        donate: "doe para nós :D",
+        wallpapers: "publicar papel de parede",
+        created: "criado pelo fundador",
+        versions: "versões do estrelaxOS",
+        support: "suporte do estrelaxOS",
+        forum: "fórum do estrelaxOS",
+        question: "tem alguma dúvida? entre em contato:",
+        choose: "escolha seu sistema operacional",
+        computer: "Somente para laptops e computadores. Consulte as versões disponíveis.",
+        mobile: "Somente para celulares e tablets",
+        problems: "problemas ao iniciar?",
+        problemsText: "Se o estrelaxOS demorar muito para iniciar, mostrar uma tela preta ou ficar carregando, consulte nossas instruções.",
+        fix: "resolver problemas de inicialização",
+        close: "fechar",
+        promise: "sempre cumpriremos estas promessas :D"
+    },
+
+    en: {
+        title: "download our Linux distribution :D",
+        about: "what is estrelaxOS?",
+        aboutText: "estrelaxOS is a Chilean Linux distribution. Version 1.0 is based on Ubuntu and Gaming Edition 0.2 is based on CachyOS (Arch Linux).",
+        purpose: "what is estrelaxOS for?",
+        purposeText: "It is designed for gaming and bringing 2013 computers back to life.",
+        founder: "who was the founder?",
+        founderText: "The founder was Bernard Silva.",
+        installation: "is estrelaxOS easy to install?",
+        installationText: "It is designed to provide a simple installation.",
+        download: "download",
+        available: "estrelaxOS is now available!",
+        donate: "donate to us :D",
+        wallpapers: "publish wallpaper",
+        created: "created by the founder",
+        versions: "estrelaxOS versions",
+        support: "estrelaxOS support",
+        forum: "estrelaxOS forum",
+        question: "have any questions? contact us at",
+        choose: "choose your operating system",
+        computer: "For laptops and computers only. Check the available versions.",
+        mobile: "For phones and tablets only",
+        problems: "having boot problems?",
+        problemsText: "If estrelaxOS takes too long to start, shows a black screen or gets stuck loading, check our instructions.",
+        fix: "fix boot problems",
+        close: "close",
+        promise: "we will always keep these promises :D"
+    }
+
+};
+
+function changeLanguage(language) {
+
+    const selected = translations[language];
+
+    if (!selected) return;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        if (selected[key]) {
+            element.textContent = selected[key];
+        }
+
+    });
+
+    document.querySelectorAll(".language-selector button")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.textContent.trim().toLowerCase() === language
+            );
+
+        });
+
+    localStorage.setItem("estrelax-language", language);
+
+}
+
+// Recuperar idioma guardado
+const savedLanguage = localStorage.getItem("estrelax-language");
+
+if (savedLanguage && translations[savedLanguage]) {
+    changeLanguage(savedLanguage);
+}
+
+</script>
 
 </body>
 </html>
