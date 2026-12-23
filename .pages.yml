@@ -1,0 +1,29 @@
+
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: news
+    label: Noticias
+    type: collection
+    path: content/news
+    filename: "{year}-{month}-{day}-{slug}.md"
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha
+        type: date
+        required: true
+      - name: image
+        label: Imagen
+        type: image
+      - name: description
+        label: Descripción
+        type: text
+      - name: body
+        label: Contenido de la noticia
+        type: rich-text
