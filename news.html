@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>estrelaxOS NEWS</title>
+<meta name="description" content="Noticias oficiales de estrelaxOS">
+
+<link rel="icon" type="image/png" href="assets/estrelaxos-logo.png">
+<link rel="apple-touch-icon" href="assets/estrelaxos-logo.png">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    height: 125px;
+    border-bottom: 3px solid black;
+    display: flex;
+    align-items: center;
+    padding: 0 7.7%;
+    gap: 15px;
+}
+
+.logo {
+    width: 180px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.brand {
+    font-size: 24px;
+    white-space: nowrap;
+}
+
+.news {
+    font-size: 30px;
+    margin-left: 3px;
+}
+
+nav {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1270px;
+    margin: auto;
+    padding: 155px 24px 140px;
+}
+
+.article {
+    display: grid;
+    grid-template-columns: 443px 1fr;
+    gap: 25px;
+    margin-bottom: 65px;
+}
+
+.article-image {
+    height: 225px;
+    border: 3px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.article-image img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+.article-info {
+    padding-top: 13px;
+}
+
+.title-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.article h2 {
+    font-size: 36px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.date {
+    font-size: 14px;
+}
+
+.description {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 23px;
+}
+
+.article a {
+    color: black;
+    text-decoration: none;
+}
+
+.article a:hover h2 {
+    text-decoration: underline;
+}
+
+footer {
+    border-top: 3px solid black;
+    padding: 30px 7.7%;
+    font-size: 12px;
+}
+
+@media(max-width: 850px) {
+    header {
+        padding: 0 20px;
+        height: auto;
+        min-height: 95px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        width: 110px;
+        height: 75px;
+    }
+
+    nav {
+        width: 100%;
+        margin: 0;
+        padding: 12px 0;
+        flex-wrap: wrap;
+    }
+
+    main {
+        padding-top: 65px;
+    }
+
+    .article {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .article h2 {
+        font-size: 27px;
+    }
+
+    .article-image {
+        height: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img class="logo"
+         src="assets/estrelaxos-logo.png"
+         alt="Logo estrelaxOS">
+
+    <span class="brand">estrelaxOS</span>
+    <span class="news">news</span>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="news.html">Noticias</a>
+        <a href="updates.html">Updates</a>
+        <a href="security.html">Seguridad</a>
+        <a href="announcements.html">Comunicados</a>
+        <a href="about.html">Acerca de</a>
+    </nav>
+</header>
+
+<main>
+
+    <article class="article">
+
+        <a href="articles/bienvenido.html">
+            <div class="article-image">
+                <img src="assets/estrelaxos-logo.png"
+                     alt="estrelaxOS">
+            </div>
+        </a>
+
+        <div class="article-info">
+
+            <div class="title-line">
+                <a href="articles/bienvenido.html">
+                    <h2>Bienvenido a estrelaxOS</h2>
+                </a>
+
+                <time class="date"
+                      datetime="2026-12-17">
+                    17/12/2026
+                </time>
+            </div>
+
+            <p class="description">
+                Bienvenido a estrelaxOS NEWS.
+                Aquí encontrarás las últimas noticias,
+                novedades y actualizaciones oficiales
+                de nuestro sistema operativo.
+            </p>
+
+        </div>
+    </article>
+
+</main>
+
+<footer>
+    estrelaxOS NEWS © 2026
+</footer>
+
+</body>
+</html>
