@@ -16,6 +16,22 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        /* NUEVO LOGO ESTRELAXOS */
+        .logo {
+            height: 75px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        header a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
         #descargas {
             background: white;
             color: black;
@@ -115,13 +131,11 @@
 
 <header>
     <a href="index.html">
-        <svg viewBox="0 0 44 56"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2.5">
-            <path d="M2 19 L12 3 L22 19 L33 3 L42 19 V54 H2 Z M2 19 H42"/>
-        </svg>
-        estrelaxOS
+        <img
+            src="Agregar algo de texto(2)(1).png"
+            alt="estrelaxOS"
+            class="logo"
+        >
     </a>
 </header>
 
@@ -300,7 +314,7 @@
     siempre haremos estas promesas :D
 </a>
 
-<!-- SELECTOR DE IDIOMAS AL FINAL DE LA PÁGINA -->
+<!-- SELECTOR DE IDIOMAS -->
 
 <div class="language-selector" aria-label="Seleccionar idioma">
 
@@ -450,6 +464,7 @@ function changeLanguage(language) {
 }
 
 // Recuperar idioma guardado
+
 const savedLanguage = localStorage.getItem("estrelax-language");
 
 if (savedLanguage && translations[savedLanguage]) {
