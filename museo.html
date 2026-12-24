@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,14 +15,12 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff;
-    color: #111111;
+    background: #fff;
+    color: #111;
     line-height: 1.6;
 }
 
@@ -41,7 +39,7 @@ header {
     gap: 18px;
 }
 
-.logo {
+.logo, .footer-logo {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -68,7 +66,7 @@ nav a {
     border: 1px solid #111;
     padding: 8px 13px;
     font-size: 13px;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 nav a:hover {
@@ -103,7 +101,7 @@ nav a:hover {
     padding: 11px 20px;
     cursor: pointer;
     font-size: 14px;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .button:hover {
@@ -164,7 +162,7 @@ section {
     border: 1px solid #111;
     background: white;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform .2s;
 }
 
 .artwork:hover {
@@ -245,6 +243,16 @@ form {
     font-size: 14px;
 }
 
+.email-contact {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.email-contact a {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
 .about-content {
     max-width: 750px;
 }
@@ -263,12 +271,6 @@ footer {
     gap: 20px;
 }
 
-.footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
 .footer-logo img {
     width: 45px;
     height: 45px;
@@ -285,7 +287,7 @@ footer p {
     position: fixed;
     z-index: 1000;
     inset: 0;
-    background: rgba(0,0,0,0.92);
+    background: rgba(0,0,0,.92);
     align-items: center;
     justify-content: center;
     padding: 25px;
@@ -324,49 +326,32 @@ footer p {
 }
 
 @media (max-width: 700px) {
-    header {
-        padding: 15px 5%;
-    }
+    header { padding: 15px 5%; }
 
-    nav {
-        width: 100%;
-    }
+    nav { width: 100%; }
 
     nav a {
         flex: 1;
         text-align: center;
     }
 
-    .hero {
-        padding: 60px 5%;
-    }
+    .hero { padding: 60px 5%; }
 
-    section {
-        padding: 50px 5%;
-    }
+    section { padding: 50px 5%; }
 
     .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
-    .artwork img {
-        height: 160px;
-    }
+    .artwork img { height: 160px; }
 
-    footer {
-        padding: 25px 5%;
-    }
+    footer { padding: 25px 5%; }
 }
 
 @media (max-width: 400px) {
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .artwork img {
-        height: 220px;
-    }
+    .gallery { grid-template-columns: 1fr; }
+    .artwork img { height: 220px; }
 }
 </style>
 </head>
@@ -375,7 +360,8 @@ footer p {
 
 <header>
     <a href="#" class="logo">
-        <img src="Agregar%20algo%20de%20texto(2)(1).png" alt="Logo EstrelaxOS">
+        <img src="Agregar%20algo%20de%20texto(2)(1).png"
+             alt="Logo EstrelaxOS">
         <h1>estrelaxART</h1>
     </a>
 
@@ -407,12 +393,9 @@ footer p {
     </p>
 
     <div class="gallery-tools">
-        <input
-            type="search"
-            id="search"
-            placeholder="Buscar dibujos o artistas..."
-            aria-label="Buscar dibujos"
-        >
+        <input type="search" id="search"
+               placeholder="Buscar dibujos o artistas..."
+               aria-label="Buscar dibujos">
     </div>
 
     <div class="gallery-tools" id="categorias">
@@ -433,13 +416,25 @@ footer p {
     </p>
 
     <div class="notice">
-        <strong>Importante:</strong> los dibujos enviados deben ser
-        aprobados por el administrador antes de aparecer en la galería.
-        El envío utiliza GitHub Issues y requiere una cuenta de GitHub.
-        Después de abrir la propuesta, tendrás que adjuntar tu imagen allí.
+        <strong>Importante:</strong>
+        Todas las obras serán revisadas por el administrador
+        antes de aparecer en la galería.
+
+        <p class="email-contact">
+            Correo oficial:
+            <a href="mailto:estrelaxossupport@gmail.com">
+                estrelaxossupport@gmail.com
+            </a>
+        </p>
+
+        <p>
+            Después de abrir Gmail, tendrás que adjuntar tu dibujo
+            manualmente antes de enviar el mensaje.
+        </p>
     </div>
 
     <form id="submissionForm">
+
         <div class="form-group">
             <label for="artist">Nombre del artista</label>
             <input type="text" id="artist" maxlength="60" required>
@@ -468,16 +463,15 @@ footer p {
 
         <div class="form-group">
             <label for="drawing">Seleccionar dibujo</label>
-            <input
-                type="file"
-                id="drawing"
-                accept="image/png,image/jpeg,image/webp"
-                required
-            >
+            <input type="file" id="drawing"
+                accept="image/png,image/jpeg,image/webp" required>
             <img id="preview" alt="Vista previa del dibujo">
         </div>
 
-        <button class="button" type="submit">Enviar obra</button>
+        <button class="button" type="submit">
+            Enviar dibujo por Gmail
+        </button>
+
     </form>
 </section>
 
@@ -507,15 +501,19 @@ footer p {
 
 <footer>
     <div class="footer-logo">
-        <img src="Agregar%20algo%20de%20texto(2)(1).png" alt="Logo EstrelaxOS">
+        <img src="Agregar%20algo%20de%20texto(2)(1).png"
+             alt="Logo EstrelaxOS">
         <strong>estrelaxART</strong>
     </div>
 
-    <p>© <span id="year"></span> estrelaxART · Proyecto EstrelaxOS</p>
+    <p>
+        © <span id="year"></span> estrelaxART · Proyecto EstrelaxOS
+    </p>
 </footer>
 
-<div class="viewer" id="viewer" role="dialog" aria-modal="true"
-     aria-label="Vista ampliada de la obra">
+<div class="viewer" id="viewer" role="dialog"
+     aria-modal="true" aria-label="Vista ampliada de la obra">
+
     <button class="close-viewer" id="closeViewer"
             aria-label="Cerrar">&times;</button>
 
@@ -526,13 +524,35 @@ footer p {
     </div>
 </div>
 
+<!-- ========================================
+     CONEXIÓN SUPABASE
+======================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://zcnvidliedwjfmjgoowr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_imu6QQNs89lWMlFcgJhaOA_kr8hspQo";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("Cliente de Supabase inicializado.");
+</script>
+
+<!-- ========================================
+     JAVASCRIPT DE ESTRELAXART
+======================================== -->
+
+<script>
+
 // ========================================
 // CONFIGURACIÓN DE ESTRELAXART
 // ========================================
 
 // Añade aquí las obras aprobadas.
-// Las imágenes deben estar guardadas en el repositorio.
 // Ejemplo: dibujos/mi-dibujo.png
 
 const artworks = [
@@ -712,18 +732,26 @@ drawingInput.addEventListener("change", () => {
 });
 
 // ========================================
-// ENVÍO DE PROPUESTAS
+// ENVIAR DIBUJO A GMAIL
 // ========================================
 
 document.getElementById("submissionForm")
     .addEventListener("submit", event => {
+
         event.preventDefault();
 
-        const artist = document.getElementById("artist").value.trim();
-        const title = document.getElementById("title").value.trim();
-        const category = document.getElementById("category").value;
+        const artist =
+            document.getElementById("artist").value.trim();
+
+        const title =
+            document.getElementById("title").value.trim();
+
+        const category =
+            document.getElementById("category").value;
+
         const description =
             document.getElementById("description").value.trim();
+
         const file = drawingInput.files[0];
 
         if (!file) {
@@ -731,39 +759,43 @@ document.getElementById("submissionForm")
             return;
         }
 
-        const issueTitle = encodeURIComponent(
-            "Nueva obra para estrelaxART: " + title
-        );
+        const subject = "Nueva obra para estrelaxART: " + title;
 
-        const issueBody = encodeURIComponent(
-`## Nueva propuesta para estrelaxART
+        const body =
+`Hola, equipo de estrelaxART.
 
-**Artista:** ${artist}
+Quiero enviar mi dibujo para que sea revisado y posiblemente publicado en el museo.
 
-**Título:** ${title}
+DATOS DE LA OBRA
 
-**Categoría:** ${category}
+Artista: ${artist}
+Título: ${title}
+Categoría: ${category}
 
-**Descripción:**
+Descripción:
 ${description || "Sin descripción"}
+Archivo seleccionado:
+${file.name}
 
-## Imagen
-Adjunta tu dibujo a esta propuesta arrastrando el archivo al editor de GitHub.
+IMPORTANTE:
+Adjunto mi dibujo a este correo para su revisión.
 
-## Estado
-Pendiente de revisión del administrador.`
-        );
+Gracias por recibir mi obra.
 
-        const githubURL =
-            "https://github.com/ivabena1-arch/estrelaxART/issues/new" +
-            "?title=" + issueTitle +
-            "&body=" + issueBody;
+Equipo estrelaxART
+EstrelaxOS`;
 
-        window.open(githubURL, "_blank");
+        const gmailURL =
+            "https://mail.google.com/mail/?view=cm&fs=1" +
+            "&to=" + encodeURIComponent("estrelaxossupport@gmail.com") +
+            "&su=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+
+        window.open(gmailURL, "_blank");
 
         alert(
-            "Se abrirá GitHub para crear tu propuesta. " +
-            "Recuerda adjuntar tu imagen en GitHub antes de enviarla."
+            "Se abrirá Gmail con los datos de tu dibujo. " +
+            "Recuerda adjuntar la imagen antes de pulsar Enviar."
         );
     });
 
@@ -779,7 +811,9 @@ document.getElementById("year").textContent =
 // ========================================
 
 renderGallery();
+
 </script>
 
 </body>
 </html>
+```
