@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>estrelaxART - Museo digital</title>
+<meta name="description" content="estrelaxART, el museo digital de dibujos y creatividad de EstrelaxOS.">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    border-bottom: 2px solid #111;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 25px;
+    letter-spacing: -1px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    border: 1px solid #111;
+    padding: 8px 13px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    background: #111;
+    color: white;
+}
+
+.hero {
+    padding: 90px 7%;
+    border-bottom: 1px solid #111;
+}
+
+.hero h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.1;
+    max-width: 750px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 600px;
+    font-size: 17px;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+.button {
+    display: inline-block;
+    background: white;
+    color: #111;
+    border: 2px solid #111;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #111;
+    color: white;
+}
+
+section {
+    padding: 65px 7%;
+    border-bottom: 1px solid #111;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.gallery-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.gallery-tools input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 1px solid #111;
+    font-size: 14px;
+}
+
+.filter-button {
+    background: white;
+    border: 1px solid #111;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.filter-button.active,
+.filter-button:hover {
+    background: #111;
+    color: white;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.artwork {
+    border: 1px solid #111;
+    background: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.artwork:hover {
+    transform: translateY(-4px);
+}
+
+.artwork img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #111;
+}
+
+.artwork-info {
+    padding: 14px;
+}
+
+.artwork-info h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.artwork-info p {
+    font-size: 13px;
+    color: #555;
+}
+
+.empty-message {
+    padding: 30px;
+    border: 1px solid #111;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+form {
+    max-width: 650px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #111;
+    background: white;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#preview {
+    display: none;
+    max-width: 250px;
+    max-height: 250px;
+    object-fit: contain;
+    margin-top: 12px;
+    border: 1px solid #111;
+}
+
+.notice {
+    border: 1px solid #111;
+    padding: 15px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.about-content {
+    max-width: 750px;
+}
+
+.about-content p {
+    margin-top: 15px;
+    color: #444;
+}
+
+footer {
+    padding: 30px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+footer p {
+    font-size: 13px;
+    color: #555;
+}
+
+.viewer {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.viewer.show {
+    display: flex;
+}
+
+.viewer-content {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    color: white;
+}
+
+.viewer img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.viewer h3 {
+    margin-top: 12px;
+}
+
+.close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav a {
+        flex: 1;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 60px 5%;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .artwork img {
+        height: 160px;
+    }
+
+    footer {
+        padding: 25px 5%;
+    }
+}
+
+@media (max-width: 400px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .artwork img {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">
+        <img src="Agregar%20algo%20de%20texto(2)(1).png" alt="Logo EstrelaxOS">
+        <h1>estrelaxART</h1>
+    </a>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#galeria">Galería</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#enviar">Enviar dibujo</a>
+        <a href="#acerca">Acerca de</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+    <h2>Un museo digital para la creatividad.</h2>
+    <p>
+        Bienvenido a estrelaxART, un espacio para descubrir,
+        compartir y explorar dibujos y obras de artistas.
+        Forma parte de nuestra comunidad creativa.
+    </p>
+    <a href="#galeria" class="button">Explorar galería</a>
+</section>
+
+<section id="galeria">
+    <h2 class="section-title">Galería de arte</h2>
+    <p class="section-description">
+        Descubre las obras publicadas en estrelaxART.
+    </p>
+
+    <div class="gallery-tools">
+        <input
+            type="search"
+            id="search"
+            placeholder="Buscar dibujos o artistas..."
+            aria-label="Buscar dibujos"
+        >
+    </div>
+
+    <div class="gallery-tools" id="categorias">
+        <button class="filter-button active" data-category="todos">Todos</button>
+        <button class="filter-button" data-category="digital">Arte digital</button>
+        <button class="filter-button" data-category="tradicional">Tradicional</button>
+        <button class="filter-button" data-category="otros">Otros</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="enviar">
+    <h2 class="section-title">Enviar un dibujo</h2>
+    <p class="section-description">
+        ¿Quieres mostrar tu creatividad? Envía tu obra para que
+        pueda ser revisada por el administrador.
+    </p>
+
+    <div class="notice">
+        <strong>Importante:</strong> los dibujos enviados deben ser
+        aprobados por el administrador antes de aparecer en la galería.
+        El envío utiliza GitHub Issues y requiere una cuenta de GitHub.
+        Después de abrir la propuesta, tendrás que adjuntar tu imagen allí.
+    </div>
+
+    <form id="submissionForm">
+        <div class="form-group">
+            <label for="artist">Nombre del artista</label>
+            <input type="text" id="artist" maxlength="60" required>
+        </div>
+
+        <div class="form-group">
+            <label for="title">Título del dibujo</label>
+            <input type="text" id="title" maxlength="100" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Categoría</label>
+            <select id="category" required>
+                <option value="">Selecciona una categoría</option>
+                <option value="digital">Arte digital</option>
+                <option value="tradicional">Arte tradicional</option>
+                <option value="otros">Otros</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Descripción de la obra</label>
+            <textarea id="description" maxlength="1000"
+                placeholder="Cuéntanos algo sobre tu dibujo..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="drawing">Seleccionar dibujo</label>
+            <input
+                type="file"
+                id="drawing"
+                accept="image/png,image/jpeg,image/webp"
+                required
+            >
+            <img id="preview" alt="Vista previa del dibujo">
+        </div>
+
+        <button class="button" type="submit">Enviar obra</button>
+    </form>
+</section>
+
+<section id="acerca">
+    <h2 class="section-title">Acerca de estrelaxART</h2>
+
+    <div class="about-content">
+        <p>
+            estrelaxART es un museo digital dedicado a la creatividad,
+            el dibujo y la expresión artística.
+        </p>
+
+        <p>
+            Este proyecto forma parte del universo EstrelaxOS y busca
+            ofrecer un espacio donde los artistas puedan compartir
+            sus creaciones.
+        </p>
+
+        <p>
+            Cada obra enviada pasa por una revisión antes de ser
+            publicada en nuestra galería.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">
+        <img src="Agregar%20algo%20de%20texto(2)(1).png" alt="Logo EstrelaxOS">
+        <strong>estrelaxART</strong>
+    </div>
+
+    <p>© <span id="year"></span> estrelaxART · Proyecto EstrelaxOS</p>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true"
+     aria-label="Vista ampliada de la obra">
+    <button class="close-viewer" id="closeViewer"
+            aria-label="Cerrar">&times;</button>
+
+    <div class="viewer-content">
+        <img id="viewerImage" src="" alt="">
+        <h3 id="viewerTitle"></h3>
+        <p id="viewerArtist"></p>
+    </div>
+</div>
+
+<script>
+// ========================================
+// CONFIGURACIÓN DE ESTRELAXART
+// ========================================
+
+// Añade aquí las obras aprobadas.
+// Las imágenes deben estar guardadas en el repositorio.
+// Ejemplo: dibujos/mi-dibujo.png
+
+const artworks = [
+    /*
+    {
+        title: "Mi primer dibujo",
+        artist: "Artista",
+        category: "digital",
+        image: "dibujos/mi-dibujo.png"
+    }
+    */
+];
+
+let activeCategory = "todos";
+
+const gallery = document.getElementById("gallery");
+const search = document.getElementById("search");
+
+// ========================================
+// MOSTRAR GALERÍA
+// ========================================
+
+function renderGallery() {
+    const searchText = search.value.toLowerCase().trim();
+
+    const filtered = artworks.filter(artwork => {
+        const matchesCategory =
+            activeCategory === "todos" ||
+            artwork.category === activeCategory;
+
+        const matchesSearch =
+            artwork.title.toLowerCase().includes(searchText) ||
+            artwork.artist.toLowerCase().includes(searchText);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    gallery.innerHTML = "";
+
+    if (filtered.length === 0) {
+        gallery.innerHTML = `
+            <div class="empty-message">
+                <h3>No hay dibujos para mostrar.</h3>
+                <p>Pronto habrá nuevas obras en nuestra galería.</p>
+            </div>
+        `;
+        return;
+    }
+
+    filtered.forEach(artwork => {
+        const card = document.createElement("article");
+        card.className = "artwork";
+
+        const img = document.createElement("img");
+        img.src = artwork.image;
+        img.alt = artwork.title;
+        img.loading = "lazy";
+
+        const info = document.createElement("div");
+        info.className = "artwork-info";
+
+        const title = document.createElement("h3");
+        title.textContent = artwork.title;
+
+        const artist = document.createElement("p");
+        artist.textContent = "Por " + artwork.artist;
+
+        info.append(title, artist);
+        card.append(img, info);
+
+        card.addEventListener("click", () => {
+            openViewer(artwork);
+        });
+
+        gallery.appendChild(card);
+    });
+}
+
+// ========================================
+// FILTROS Y BUSCADOR
+// ========================================
+
+document.querySelectorAll(".filter-button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-button").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+
+        renderGallery();
+    });
+});
+
+search.addEventListener("input", renderGallery);
+
+// ========================================
+// VISOR DE DIBUJOS
+// ========================================
+
+const viewer = document.getElementById("viewer");
+
+function openViewer(artwork) {
+    document.getElementById("viewerImage").src = artwork.image;
+    document.getElementById("viewerImage").alt = artwork.title;
+    document.getElementById("viewerTitle").textContent = artwork.title;
+    document.getElementById("viewerArtist").textContent =
+        "Por " + artwork.artist;
+
+    viewer.classList.add("show");
+}
+
+function closeViewer() {
+    viewer.classList.remove("show");
+    document.getElementById("viewerImage").src = "";
+}
+
+document.getElementById("closeViewer")
+    .addEventListener("click", closeViewer);
+
+viewer.addEventListener("click", event => {
+    if (event.target === viewer) {
+        closeViewer();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeViewer();
+    }
+});
+
+// ========================================
+// VISTA PREVIA DE IMAGEN
+// ========================================
+
+const drawingInput = document.getElementById("drawing");
+const preview = document.getElementById("preview");
+
+drawingInput.addEventListener("change", () => {
+    const file = drawingInput.files[0];
+
+    if (!file) {
+        preview.style.display = "none";
+        return;
+    }
+
+    const allowedTypes = [
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Selecciona una imagen PNG, JPG o WEBP.");
+        drawingInput.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("La imagen no puede superar los 5 MB.");
+        drawingInput.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = event => {
+        preview.src = event.target.result;
+        preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// ========================================
+// ENVÍO DE PROPUESTAS
+// ========================================
+
+document.getElementById("submissionForm")
+    .addEventListener("submit", event => {
+        event.preventDefault();
+
+        const artist = document.getElementById("artist").value.trim();
+        const title = document.getElementById("title").value.trim();
+        const category = document.getElementById("category").value;
+        const description =
+            document.getElementById("description").value.trim();
+        const file = drawingInput.files[0];
+
+        if (!file) {
+            alert("Selecciona un dibujo antes de enviarlo.");
+            return;
+        }
+
+        const issueTitle = encodeURIComponent(
+            "Nueva obra para estrelaxART: " + title
+        );
+
+        const issueBody = encodeURIComponent(
+`## Nueva propuesta para estrelaxART
+
+**Artista:** ${artist}
+
+**Título:** ${title}
+
+**Categoría:** ${category}
+
+**Descripción:**
+${description || "Sin descripción"}
+
+## Imagen
+Adjunta tu dibujo a esta propuesta arrastrando el archivo al editor de GitHub.
+
+## Estado
+Pendiente de revisión del administrador.`
+        );
+
+        const githubURL =
+            "https://github.com/ivabena1-arch/estrelaxART/issues/new" +
+            "?title=" + issueTitle +
+            "&body=" + issueBody;
+
+        window.open(githubURL, "_blank");
+
+        alert(
+            "Se abrirá GitHub para crear tu propuesta. " +
+            "Recuerda adjuntar tu imagen en GitHub antes de enviarla."
+        );
+    });
+
+// ========================================
+// AÑO AUTOMÁTICO
+// ========================================
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// ========================================
+// INICIAR
+// ========================================
+
+renderGallery();
+</script>
+
+</body>
+</html>
