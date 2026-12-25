@@ -109,6 +109,11 @@ nav a:hover {
     color: white;
 }
 
+.button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
 section {
     padding: 65px 7%;
     border-bottom: 1px solid #111;
@@ -262,6 +267,11 @@ form {
     color: #444;
 }
 
+#formMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
 footer {
     padding: 30px 7%;
     display: flex;
@@ -405,7 +415,9 @@ footer p {
         <button class="filter-button" data-category="otros">Otros</button>
     </div>
 
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery" id="gallery">
+        <div class="empty-message">Cargando dibujos...</div>
+    </div>
 </section>
 
 <section id="enviar">
@@ -426,10 +438,9 @@ footer p {
                 estrelaxossupport@gmail.com
             </a>
         </p>
-
         <p>
-            Después de abrir Gmail, tendrás que adjuntar tu dibujo
-            manualmente antes de enviar el mensaje.
+            Los dibujos se envían directamente al sistema de
+            estrelaxART. No necesitas abrir Gmail.
         </p>
     </div>
 
@@ -437,12 +448,14 @@ footer p {
 
         <div class="form-group">
             <label for="artist">Nombre del artista</label>
-            <input type="text" id="artist" maxlength="60" required>
+            <input type="text" id="artist"
+                   maxlength="60" required>
         </div>
 
         <div class="form-group">
             <label for="title">Título del dibujo</label>
-            <input type="text" id="title" maxlength="100" required>
+            <input type="text" id="title"
+                   maxlength="100" required>
         </div>
 
         <div class="form-group">
@@ -466,11 +479,14 @@ footer p {
             <input type="file" id="drawing"
                 accept="image/png,image/jpeg,image/webp" required>
             <img id="preview" alt="Vista previa del dibujo">
+            <p>Formatos permitidos: PNG, JPG y WEBP. Máximo 5 MB.</p>
         </div>
 
-        <button class="button" type="submit">
-            Enviar dibujo por Gmail
+        <button class="button" id="submitButton" type="submit">
+            Enviar dibujo
         </button>
+
+        <p id="formMessage" role="status" aria-live="polite"></p>
 
     </form>
 </section>
@@ -524,61 +540,101 @@ footer p {
     </div>
 </div>
 
-<!-- ========================================
-     CONEXIÓN SUPABASE
-======================================== -->
+<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://zcnvidliedwjfmjgoowr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_imu6QQNs89lWMlFcgJhaOA_kr8hspQo";
+
+// ========================================
+// CONFIGURACIÓN SUPABASE
+// ========================================
+
+const SUPABASE_URL =
+    "https://zcnvidliedwjfmjgoowr.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_imu6QQNs89lWMlFcgJhaOA_kr8hspQo";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-console.log("Cliente de Supabase inicializado.");
-</script>
-
-<!-- ========================================
-     JAVASCRIPT DE ESTRELAXART
-======================================== -->
-
-<script>
-
 // ========================================
-// CONFIGURACIÓN DE ESTRELAXART
+// ELEMENTOS
 // ========================================
-
-// Añade aquí las obras aprobadas.
-// Ejemplo: dibujos/mi-dibujo.png
-
-const artworks = [
-    /*
-    {
-        title: "Mi primer dibujo",
-        artist: "Artista",
-        category: "digital",
-        image: "dibujos/mi-dibujo.png"
-    }
-    */
-];
-
-let activeCategory = "todos";
 
 const gallery = document.getElementById("gallery");
 const search = document.getElementById("search");
+const drawingInput = document.getElementById("drawing");
+const preview = document.getElementById("preview");
+const viewer = document.getElementById("viewer");
+const form = document.getElementById("submissionForm");
+const submitButton = document.getElementById("submitButton");
+const formMessage = document.getElementById("formMessage");
+
+let artworks = [];
+let activeCategory = "todos";
+
+// ========================================
+// CARGAR DIBUJOS APROBADOS
+// ========================================
+
+async function loadApprovedArtworks() {
+
+    gallery.innerHTML = `
+        <div class="empty-message">Cargando dibujos...</div>
+    `;
+
+    const { data, error } = await supabaseClient
+        .from("artworks")
+        .select("*")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Error cargando dibujos:", error);
+
+        gallery.innerHTML = `
+            <div class="empty-message">
+                <h3>No se pudieron cargar los dibujos.</h3>
+                <p>Inténtalo más tarde.</p>
+            </div>
+        `;
+        return;
+    }
+
+    artworks = data.map(artwork => {
+
+        const { data: imageData } = supabaseClient
+            .storage
+            .from("artworks")
+            .getPublicUrl(artwork.image_path);
+
+        return {
+            id: artwork.id,
+            title: artwork.title,
+            artist: artwork.artist_name || "Artista anónimo",
+            category: artwork.category || "otros",
+            description: artwork.description || "",
+            image: imageData.publicUrl
+        };
+    });
+
+    renderGallery();
+}
 
 // ========================================
 // MOSTRAR GALERÍA
 // ========================================
 
 function renderGallery() {
+
     const searchText = search.value.toLowerCase().trim();
 
     const filtered = artworks.filter(artwork => {
+
         const matchesCategory =
             activeCategory === "todos" ||
             artwork.category === activeCategory;
@@ -593,16 +649,19 @@ function renderGallery() {
     gallery.innerHTML = "";
 
     if (filtered.length === 0) {
+
         gallery.innerHTML = `
             <div class="empty-message">
                 <h3>No hay dibujos para mostrar.</h3>
                 <p>Pronto habrá nuevas obras en nuestra galería.</p>
             </div>
         `;
+
         return;
     }
 
     filtered.forEach(artwork => {
+
         const card = document.createElement("article");
         card.className = "artwork";
 
@@ -632,20 +691,24 @@ function renderGallery() {
 }
 
 // ========================================
-// FILTROS Y BUSCADOR
+// FILTROS
 // ========================================
 
 document.querySelectorAll(".filter-button").forEach(button => {
+
     button.addEventListener("click", () => {
+
         document.querySelectorAll(".filter-button").forEach(item => {
             item.classList.remove("active");
         });
 
         button.classList.add("active");
+
         activeCategory = button.dataset.category;
 
         renderGallery();
     });
+
 });
 
 search.addEventListener("input", renderGallery);
@@ -654,12 +717,16 @@ search.addEventListener("input", renderGallery);
 // VISOR DE DIBUJOS
 // ========================================
 
-const viewer = document.getElementById("viewer");
-
 function openViewer(artwork) {
+
     document.getElementById("viewerImage").src = artwork.image;
-    document.getElementById("viewerImage").alt = artwork.title;
-    document.getElementById("viewerTitle").textContent = artwork.title;
+
+    document.getElementById("viewerImage").alt =
+        artwork.title;
+
+    document.getElementById("viewerTitle").textContent =
+        artwork.title;
+
     document.getElementById("viewerArtist").textContent =
         "Por " + artwork.artist;
 
@@ -667,7 +734,9 @@ function openViewer(artwork) {
 }
 
 function closeViewer() {
+
     viewer.classList.remove("show");
+
     document.getElementById("viewerImage").src = "";
 }
 
@@ -675,29 +744,32 @@ document.getElementById("closeViewer")
     .addEventListener("click", closeViewer);
 
 viewer.addEventListener("click", event => {
+
     if (event.target === viewer) {
         closeViewer();
     }
+
 });
 
 document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
         closeViewer();
     }
+
 });
 
 // ========================================
-// VISTA PREVIA DE IMAGEN
+// VISTA PREVIA
 // ========================================
 
-const drawingInput = document.getElementById("drawing");
-const preview = document.getElementById("preview");
-
 drawingInput.addEventListener("change", () => {
+
     const file = drawingInput.files[0];
 
     if (!file) {
         preview.style.display = "none";
+        preview.src = "";
         return;
     }
 
@@ -708,96 +780,166 @@ drawingInput.addEventListener("change", () => {
     ];
 
     if (!allowedTypes.includes(file.type)) {
+
         alert("Selecciona una imagen PNG, JPG o WEBP.");
+
         drawingInput.value = "";
         preview.style.display = "none";
+
         return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
+
         alert("La imagen no puede superar los 5 MB.");
+
         drawingInput.value = "";
         preview.style.display = "none";
+
         return;
     }
 
     const reader = new FileReader();
 
     reader.onload = event => {
+
         preview.src = event.target.result;
         preview.style.display = "block";
+
     };
 
     reader.readAsDataURL(file);
+
 });
 
 // ========================================
-// ENVIAR DIBUJO A GMAIL
+// ENVIAR DIBUJO A SUPABASE
 // ========================================
 
-document.getElementById("submissionForm")
-    .addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        const artist =
-            document.getElementById("artist").value.trim();
+    const artist = document.getElementById("artist")
+        .value.trim();
 
-        const title =
-            document.getElementById("title").value.trim();
+    const title = document.getElementById("title")
+        .value.trim();
 
-        const category =
-            document.getElementById("category").value;
+    const category = document.getElementById("category")
+        .value;
 
-        const description =
-            document.getElementById("description").value.trim();
+    const description = document.getElementById("description")
+        .value.trim();
 
-        const file = drawingInput.files[0];
+    const file = drawingInput.files[0];
 
-        if (!file) {
-            alert("Selecciona un dibujo antes de enviarlo.");
-            return;
+    if (!artist || !title || !category || !file) {
+
+        formMessage.textContent =
+            "Completa los campos obligatorios.";
+
+        return;
+    }
+
+    const allowedTypes = {
+        "image/png": "png",
+        "image/jpeg": "jpg",
+        "image/webp": "webp"
+    };
+
+    if (!allowedTypes[file.type]) {
+
+        formMessage.textContent =
+            "Formato no permitido. Utiliza PNG, JPG o WEBP.";
+
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        formMessage.textContent =
+            "La imagen supera el límite de 5 MB.";
+
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Enviando dibujo...";
+
+    formMessage.textContent = "";
+
+    let imagePath = null;
+
+    try {
+
+        // Crear nombre único de imagen
+
+        imagePath =
+            crypto.randomUUID() + "." + allowedTypes[file.type];
+
+        // SUBIR IMAGEN A STORAGE
+
+        const { error: uploadError } = await supabaseClient
+            .storage
+            .from("artworks")
+            .upload(imagePath, file, {
+                contentType: file.type,
+                upsert: false
+            });
+
+        if (uploadError) {
+            throw uploadError;
         }
 
-        const subject = "Nueva obra para estrelaxART: " + title;
+        // GUARDAR INFORMACIÓN EN DATABASE
 
-        const body =
-`Hola, equipo de estrelaxART.
+        const { error: databaseError } = await supabaseClient
+            .from("artworks")
+            .insert({
+                title: title,
+                artist_name: artist,
+                category: category,
+                description: description,
+                image_path: imagePath,
+                status: "pending"
+            });
 
-Quiero enviar mi dibujo para que sea revisado y posiblemente publicado en el museo.
+        if (databaseError) {
+            throw databaseError;
+        }
 
-DATOS DE LA OBRA
+        // CONFIRMACIÓN
 
-Artista: ${artist}
-Título: ${title}
-Categoría: ${category}
+        formMessage.textContent =
+            "¡Tu dibujo fue enviado correctamente! " +
+            "Está pendiente de aprobación por el administrador.";
 
-Descripción:
-${description || "Sin descripción"}
-Archivo seleccionado:
-${file.name}
+        formMessage.style.color = "green";
 
-IMPORTANTE:
-Adjunto mi dibujo a este correo para su revisión.
+        form.reset();
 
-Gracias por recibir mi obra.
+        preview.src = "";
+        preview.style.display = "none";
 
-Equipo estrelaxART
-EstrelaxOS`;
+    } catch (error) {
 
-        const gmailURL =
-            "https://mail.google.com/mail/?view=cm&fs=1" +
-            "&to=" + encodeURIComponent("estrelaxossupport@gmail.com") +
-            "&su=" + encodeURIComponent(subject) +
-            "&body=" + encodeURIComponent(body);
+        console.error("Error enviando dibujo:", error);
 
-        window.open(gmailURL, "_blank");
+        formMessage.textContent =
+            "No se pudo enviar el dibujo. " +
+            "Comprueba tu conexión y los permisos de Supabase.";
 
-        alert(
-            "Se abrirá Gmail con los datos de tu dibujo. " +
-            "Recuerda adjuntar la imagen antes de pulsar Enviar."
-        );
-    });
+        formMessage.style.color = "red";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Enviar dibujo";
+
+    }
+
+});
 
 // ========================================
 // AÑO AUTOMÁTICO
@@ -807,13 +949,14 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 // ========================================
-// INICIAR
+// INICIAR ESTRELAXART
 // ========================================
 
-renderGallery();
+loadApprovedArtworks();
+
+console.log("estrelaxART conectado con Supabase.");
 
 </script>
 
 </body>
 </html>
-```
