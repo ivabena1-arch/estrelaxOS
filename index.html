@@ -16,14 +16,14 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        
-      .logo {
-    height: 120px;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    display: block;
-}
+        .logo {
+            height: 120px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
         header a {
             display: flex;
             align-items: center;
@@ -98,6 +98,7 @@
         }
 
         /* SELECTOR DE IDIOMAS */
+
         .language-selector {
             display: flex;
             justify-content: center;
@@ -161,7 +162,7 @@
                 Está diseñado para jugar y revivir
                 computadoras del año 2013.
             </p>
-           
+
             <h2 data-i18n="installation">¿es fácil instalar estrelaxOS?</h2>
 
             <p data-i18n="installationText">
@@ -198,7 +199,6 @@
         </section>
 
         <section class="founders">
-
         </section>
 
     </div>
@@ -219,8 +219,16 @@
         foro de estrelaxOS
     </a>
 
+    <!-- MUSEO DE DIBUJOS -->
+
+    <a href="museo.html" data-i18n="museum">
+        Museo de dibujos
+    </a>
+
     <div>
-        <span data-i18n="question">¿tienes alguna duda? contáctanos a</span>
+        <span data-i18n="question">
+            ¿tienes alguna duda? contáctanos a
+        </span>
         <br>
 
         <a href="mailto:estrelaxossupport@gmail.com">
@@ -334,7 +342,7 @@ const translations = {
         about: "¿qué es estrelaxOS?",
         aboutText: "estrelaxOS es una distribución de Linux chilena. Nuestra versión 1.0 está basada en Ubuntu y Gaming Edition 0.2 está basada en CachyOS (Arch Linux).",
         purpose: "¿para qué sirve estrelaxOS?",
-        purposeText: "Está diseñado para jugar y revivir computadoras del año 2013."
+        purposeText: "Está diseñado para jugar y revivir computadoras del año 2013.",
         installation: "¿es fácil instalar estrelaxOS?",
         installationText: "Está diseñado para tener una instalación sencilla.",
         download: "descargar",
@@ -345,6 +353,7 @@ const translations = {
         versions: "versiones de estrelaxOS",
         support: "soporte de estrelaxOS",
         forum: "foro de estrelaxOS",
+        museum: "Museo de dibujos",
         question: "¿tienes alguna duda? contáctanos a",
         choose: "elige tu sistema operativo",
         computer: "Solo para laptops y computadoras. Consulta las versiones disponibles.",
@@ -362,8 +371,6 @@ const translations = {
         aboutText: "estrelaxOS é uma distribuição Linux chilena. Nossa versão 1.0 é baseada no Ubuntu e a Gaming Edition 0.2 é baseada no CachyOS (Arch Linux).",
         purpose: "para que serve o estrelaxOS?",
         purposeText: "Foi desenvolvido para jogar e dar vida nova a computadores de 2013.",
-        founder: "quem foi o fundador?",
-        founderText: "O fundador foi Bernard Silva.",
         installation: "é fácil instalar o estrelaxOS?",
         installationText: "Foi desenvolvido para ter uma instalação simples.",
         download: "baixar",
@@ -374,6 +381,7 @@ const translations = {
         versions: "versões do estrelaxOS",
         support: "suporte do estrelaxOS",
         forum: "fórum do estrelaxOS",
+        museum: "Museu de desenhos",
         question: "tem alguma dúvida? entre em contato:",
         choose: "escolha seu sistema operacional",
         computer: "Somente para laptops e computadores. Consulte as versões disponíveis.",
@@ -391,8 +399,6 @@ const translations = {
         aboutText: "estrelaxOS is a Chilean Linux distribution. Version 1.0 is based on Ubuntu and Gaming Edition 0.2 is based on CachyOS (Arch Linux).",
         purpose: "what is estrelaxOS for?",
         purposeText: "It is designed for gaming and bringing 2013 computers back to life.",
-        founder: "who was the founder?",
-        founderText: "The founder was Bernard Silva.",
         installation: "is estrelaxOS easy to install?",
         installationText: "It is designed to provide a simple installation.",
         download: "download",
@@ -403,6 +409,7 @@ const translations = {
         versions: "estrelaxOS versions",
         support: "estrelaxOS support",
         forum: "estrelaxOS forum",
+        museum: "Drawing museum",
         question: "have any questions? contact us at",
         choose: "choose your operating system",
         computer: "For laptops and computers only. Check the available versions.",
@@ -448,7 +455,7 @@ function changeLanguage(language) {
 
 }
 
-// Recuperar idioma guardado
+// RECUPERAR IDIOMA GUARDADO
 
 const savedLanguage = localStorage.getItem("estrelax-language");
 
