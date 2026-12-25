@@ -225,6 +225,15 @@
         Museo de dibujos
     </a>
 
+    <!-- SEGUNDO SITIO WEB -->
+
+    <a href="https://estrelaxos.neocities.org/"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-i18n="secondSite">
+        Segundo sitio web de estrelaxOS
+    </a>
+
     <div>
         <span data-i18n="question">
             ¿tienes alguna duda? contáctanos a
@@ -354,6 +363,7 @@ const translations = {
         support: "soporte de estrelaxOS",
         forum: "foro de estrelaxOS",
         museum: "Museo de dibujos",
+        secondSite: "Segundo sitio web de estrelaxOS",
         question: "¿tienes alguna duda? contáctanos a",
         choose: "elige tu sistema operativo",
         computer: "Solo para laptops y computadoras. Consulta las versiones disponibles.",
@@ -368,7 +378,7 @@ const translations = {
     pt: {
         title: "baixe nossa distribuição Linux :D",
         about: "o que é estrelaxOS?",
-        aboutText: "estrelaxOS é uma distribuição Linux chilena. Nossa versão 1.0 é baseada no Ubuntu e a Gaming Edition 0.2 é baseada no CachyOS (Arch Linux).",
+        aboutText: "estrelaxOS é uma distribuição Linux chilena. Nossa versão 1.0 é baseada no Ubuntu e a Gaming Edition 0.2 está baseada no CachyOS (Arch Linux).",
         purpose: "para que serve o estrelaxOS?",
         purposeText: "Foi desenvolvido para jogar e dar vida nova a computadores de 2013.",
         installation: "é fácil instalar o estrelaxOS?",
@@ -382,6 +392,7 @@ const translations = {
         support: "suporte do estrelaxOS",
         forum: "fórum do estrelaxOS",
         museum: "Museu de desenhos",
+        secondSite: "Segundo site do estrelaxOS",
         question: "tem alguma dúvida? entre em contato:",
         choose: "escolha seu sistema operacional",
         computer: "Somente para laptops e computadores. Consulte as versões disponíveis.",
@@ -410,6 +421,7 @@ const translations = {
         support: "estrelaxOS support",
         forum: "estrelaxOS forum",
         museum: "Drawing museum",
+        secondSite: "Second estrelaxOS website",
         question: "have any questions? contact us at",
         choose: "choose your operating system",
         computer: "For laptops and computers only. Check the available versions.",
@@ -446,7 +458,8 @@ function changeLanguage(language) {
 
             button.classList.toggle(
                 "active",
-                button.textContent.trim().toLowerCase() === language
+                button.getAttribute("aria-label") ===
+                ({ es: "Español", pt: "Português", en: "English" }[language])
             );
 
         });
