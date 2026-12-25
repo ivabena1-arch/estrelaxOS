@@ -924,20 +924,20 @@ form.addEventListener("submit", async event => {
 
     } catch (error) {
 
-        console.error("Error enviando dibujo:", error);
+    console.error("ERROR COMPLETO:", error);
 
-        formMessage.textContent =
-            "No se pudo enviar el dibujo. " +
-            "Comprueba tu conexión y los permisos de Supabase.";
+    formMessage.textContent =
+        "Error de Supabase: " +
+        (error.message || JSON.stringify(error));
 
-        formMessage.style.color = "red";
+    formMessage.style.color = "red";
 
-    } finally {
+} finally {
 
-        submitButton.disabled = false;
-        submitButton.textContent = "Enviar dibujo";
+    submitButton.disabled = false;
+    submitButton.textContent = "Enviar dibujo";
 
-    }
+}
 
 });
 
