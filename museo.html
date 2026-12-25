@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -438,6 +438,7 @@ footer p {
                 estrelaxossupport@gmail.com
             </a>
         </p>
+
         <p>
             Los dibujos se envían directamente al sistema de
             estrelaxART. No necesitas abrir Gmail.
@@ -594,14 +595,16 @@ async function loadApprovedArtworks() {
         .order("created_at", { ascending: false });
 
     if (error) {
+
         console.error("Error cargando dibujos:", error);
 
         gallery.innerHTML = `
             <div class="empty-message">
                 <h3>No se pudieron cargar los dibujos.</h3>
-                <p>Inténtalo más tarde.</p>
+                <p>${error.message}</p>
             </div>
         `;
+
         return;
     }
 
@@ -614,8 +617,8 @@ async function loadApprovedArtworks() {
 
         return {
             id: artwork.id,
-            title: artwork.title,
-            artist: artwork.artist_name || "Artista anónimo",
+            title: artwork.title || "Sin título",
+            artist: artwork.artist || artwork.artist_name || "Artista anónimo",
             category: artwork.category || "otros",
             description: artwork.description || "",
             image: imageData.publicUrl
@@ -839,6 +842,8 @@ form.addEventListener("submit", async event => {
         formMessage.textContent =
             "Completa los campos obligatorios.";
 
+        formMessage.style.color = "red";
+
         return;
     }
 
@@ -853,6 +858,8 @@ form.addEventListener("submit", async event => {
         formMessage.textContent =
             "Formato no permitido. Utiliza PNG, JPG o WEBP.";
 
+        formMessage.style.color = "red";
+
         return;
     }
 
@@ -860,6 +867,8 @@ form.addEventListener("submit", async event => {
 
         formMessage.textContent =
             "La imagen supera el límite de 5 MB.";
+
+        formMessage.style.color = "red";
 
         return;
     }
@@ -870,10 +879,11 @@ form.addEventListener("submit", async event => {
     formMessage.textContent = "";
 
     let imagePath = null;
+    let currentStep = "Subiendo imagen a Storage";
 
     try {
 
-        // Crear nombre único de imagen
+        // CREAR NOMBRE ÚNICO DE IMAGEN
 
         imagePath =
             crypto.randomUUID() + "." + allowedTypes[file.type];
@@ -894,11 +904,13 @@ form.addEventListener("submit", async event => {
 
         // GUARDAR INFORMACIÓN EN DATABASE
 
+        currentStep = "Guardando información en la tabla artworks";
+
         const { error: databaseError } = await supabaseClient
             .from("artworks")
             .insert({
                 title: title,
-                artist_name: artist,
+                artist: artist,
                 category: category,
                 description: description,
                 image_path: imagePath,
@@ -912,8 +924,7 @@ form.addEventListener("submit", async event => {
         // CONFIRMACIÓN
 
         formMessage.textContent =
-            "¡Tu dibujo fue enviado correctamente! " +
-            "Está pendiente de aprobación por el administrador.";
+            "¡Tu dibujo fue enviado correctamente! Está pendiente de aprobación por el administrador.";
 
         formMessage.style.color = "green";
 
@@ -924,20 +935,39 @@ form.addEventListener("submit", async event => {
 
     } catch (error) {
 
-    console.error("ERROR COMPLETO:", error);
+        console.error("ERROR COMPLETO SUPABASE:", error);
+        console.error("Etapa:", currentStep);
+        console.error("Código:", error.code);
+        console.error("Mensaje:", error.message);
+        console.error("Detalles:", error.details);
+        console.error("Sugerencia:", error.hint);
 
-    formMessage.textContent =
-        "Error de Supabase: " +
-        (error.message || JSON.stringify(error));
+        // INTENTAR ELIMINAR LA IMAGEN SI FALLÓ LA BASE DE DATOS
 
-    formMessage.style.color = "red";
+        if (imagePath && currentStep === "Guardando información en la tabla artworks") {
 
-} finally {
+            const { error: removeError } = await supabaseClient
+                .storage
+                .from("artworks")
+                .remove([imagePath]);
 
-    submitButton.disabled = false;
-    submitButton.textContent = "Enviar dibujo";
+            if (removeError) {
+                console.error("No se pudo eliminar la imagen:", removeError);
+            }
+        }
 
-}
+        formMessage.textContent =
+            "Error en: " + currentStep + ". " +
+            (error.message || "Error desconocido.");
+
+        formMessage.style.color = "red";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Enviar dibujo";
+
+    }
 
 });
 
