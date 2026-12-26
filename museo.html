@@ -365,15 +365,36 @@ footer p {
     .gallery { grid-template-columns: 1fr; }
     .artwork img { height: 220px; }
 }
+.language-selector {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 7%;
+}
+
+.language-selector button {
+    background: white;
+    border: 1px solid #111;
+    padding: 7px 13px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.language-selector button:hover,
+.language-selector button.active {
+    background: #111;
+    color: white;
+}
+    
 </style>
 </head>
     
 <body>
-
+    
 <div class="language-selector">
-    <a href="museo.html?lang=es">ES</a>
-    <a href="museo.html?lang=en">EN</a>
-    <a href="museo.html?lang=pt-BR">PT-BR</a>
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="pt-BR">PT-BR</button>
 </div>
 
 <a href="index.html" class="button" style="margin: 15px 7%; display: inline-block;">
@@ -998,6 +1019,208 @@ document.getElementById("year").textContent =
 loadApprovedArtworks();
 
 console.log("estrelaxART conectado con Supabase.");
+
+    console.log("estrelaxART conectado con Supabase.")
+    
+</script>
+
+<!-- TRADUCCIÓN DE IDIOMAS -->
+<script>
+   
+const translations = {
+    es: {
+        nav: ["Inicio", "Galería", "Categorías", "Enviar dibujo", "Acerca de"],
+        heroTitle: "Un museo digital para la creatividad.",
+        heroText: "Bienvenido a estrelaxART, un espacio para descubrir, compartir y explorar dibujos y obras de artistas. Forma parte de nuestra comunidad creativa.",
+        explore: "Explorar galería",
+        gallery: "Galería de arte",
+        galleryDescription: "Descubre las obras publicadas en estrelaxART.",
+        search: "Buscar dibujos o artistas...",
+        filters: ["Todos", "Arte digital", "Tradicional", "Otros"],
+        empty: "No hay dibujos para mostrar.",
+        emptyDescription: "Pronto habrá nuevas obras en nuestra galería.",
+        sendTitle: "Enviar un dibujo",
+        sendDescription: "¿Quieres mostrar tu creatividad? Envía tu obra para que pueda ser revisada por el administrador.",
+        important: "Importante:",
+        review: "Todas las obras serán revisadas por el administrador antes de aparecer en la galería.",
+        email: "Correo oficial:",
+        emailInfo: "Los dibujos se envían directamente al sistema de estrelaxART. No necesitas abrir Gmail.",
+        artist: "Nombre del artista",
+        drawingTitle: "Título del dibujo",
+        category: "Categoría",
+        selectCategory: "Selecciona una categoría",
+        digital: "Arte digital",
+        traditional: "Arte tradicional",
+        other: "Otros",
+        description: "Descripción de la obra",
+        descriptionPlaceholder: "Cuéntanos algo sobre tu dibujo...",
+        selectDrawing: "Seleccionar dibujo",
+        formats: "Formatos permitidos: PNG, JPG y WEBP. Máximo 5 MB.",
+        send: "Enviar dibujo",
+        about: "Acerca de estrelaxART",
+        about1: "estrelaxART es un museo digital dedicado a la creatividad, el dibujo y la expresión artística.",
+        about2: "Este proyecto forma parte del universo EstrelaxOS y busca ofrecer un espacio donde los artistas puedan compartir sus creaciones.",
+        about3: "Cada obra enviada pasa por una revisión antes de ser publicada en nuestra galería.",
+        back: "← Volver al inicio"
+    },
+
+    en: {
+        nav: ["Home", "Gallery", "Categories", "Submit artwork", "About"],
+        heroTitle: "A digital museum for creativity.",
+        heroText: "Welcome to estrelaxART, a space to discover, share and explore drawings and artworks. Become part of our creative community.",
+        explore: "Explore gallery",
+        gallery: "Art gallery",
+        galleryDescription: "Discover the artworks published on estrelaxART.",
+        search: "Search drawings or artists...",
+        filters: ["All", "Digital art", "Traditional", "Other"],
+        empty: "No artworks to display.",
+        emptyDescription: "New artworks will be added to our gallery soon.",
+        sendTitle: "Submit an artwork",
+        sendDescription: "Want to show your creativity? Submit your artwork for review by the administrator.",
+        important: "Important:",
+        review: "All artworks will be reviewed by the administrator before appearing in the gallery.",
+        email: "Official email:",
+        emailInfo: "Drawings are submitted directly to the estrelaxART system. You do not need to open Gmail.",
+        artist: "Artist name",
+        drawingTitle: "Artwork title",
+        category: "Category",
+        selectCategory: "Select a category",
+        digital: "Digital art",
+        traditional: "Traditional art",
+        other: "Other",
+        description: "Artwork description",
+        descriptionPlaceholder: "Tell us something about your artwork...",
+        selectDrawing: "Choose artwork",
+        formats: "Allowed formats: PNG, JPG and WEBP. Maximum 5 MB.",
+        send: "Submit artwork",
+        about: "About estrelaxART",
+        about1: "estrelaxART is a digital museum dedicated to creativity, drawing and artistic expression.",
+        about2: "This project is part of the EstrelaxOS universe and aims to provide a space where artists can share their creations.",
+        about3: "Every submitted artwork is reviewed before being published in our gallery.",
+        back: "← Back to home"
+    },
+
+    "pt-BR": {
+        nav: ["Início", "Galeria", "Categorias", "Enviar desenho", "Sobre"],
+        heroTitle: "Um museu digital para a criatividade.",
+        heroText: "Bem-vindo ao estrelaxART, um espaço para descobrir, compartilhar e explorar desenhos e obras de artistas. Faça parte da nossa comunidade criativa.",
+        explore: "Explorar galeria",
+        gallery: "Galeria de arte",
+        galleryDescription: "Descubra as obras publicadas no estrelaxART.",
+        search: "Pesquisar desenhos ou artistas...",
+        filters: ["Todos", "Arte digital", "Tradicional", "Outros"],
+        empty: "Não há desenhos para mostrar.",
+        emptyDescription: "Em breve teremos novas obras em nossa galeria.",
+        sendTitle: "Enviar um desenho",
+        sendDescription: "Quer mostrar sua criatividade? Envie sua obra para ser revisada pelo administrador.",
+        important: "Importante:",
+        review: "Todas as obras serão revisadas pelo administrador antes de aparecerem na galeria.",
+        email: "E-mail oficial:",
+        emailInfo: "Os desenhos são enviados diretamente ao sistema estrelaxART. Você não precisa abrir o Gmail.",
+        artist: "Nome do artista",
+        drawingTitle: "Título do desenho",
+        category: "Categoria",
+        selectCategory: "Selecione uma categoria",
+        digital: "Arte digital",
+        traditional: "Arte tradicional",
+        other: "Outros",
+        description: "Descrição da obra",
+        descriptionPlaceholder: "Conte-nos algo sobre seu desenho...",
+        selectDrawing: "Selecionar desenho",
+        formats: "Formatos permitidos: PNG, JPG e WEBP. Máximo 5 MB.",
+        send: "Enviar desenho",
+        about: "Sobre o estrelaxART",
+        about1: "estrelaxART é um museu digital dedicado à criatividade, ao desenho e à expressão artística.",
+        about2: "Este projeto faz parte do universo EstrelaxOS e busca oferecer um espaço onde os artistas possam compartilhar suas criações.",
+        about3: "Cada obra enviada passa por uma revisão antes de ser publicada em nossa galeria.",
+        back: "← Voltar ao início"
+    }
+};
+
+function translatePage(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    document.documentElement.lang = lang;
+
+    const nav = document.querySelectorAll("nav a");
+    nav.forEach((el, i) => {
+        if (t.nav[i]) el.textContent = t.nav[i];
+    });
+
+    const setText = (selector, value) => {
+        const el = document.querySelector(selector);
+        if (el) el.textContent = value;
+    };
+
+    setText(".hero h2", t.heroTitle);
+    setText(".hero p", t.heroText);
+    setText(".hero .button", t.explore);
+    setText("#galeria .section-title", t.gallery);
+    setText("#galeria .section-description", t.galleryDescription);
+    setText("#enviar .section-title", t.sendTitle);
+    setText("#enviar .section-description", t.sendDescription);
+    setText("#acerca .section-title", t.about);
+
+    const search = document.getElementById("search");
+    if (search) search.placeholder = t.search;
+
+    document.querySelectorAll(".filter-button").forEach((el, i) => {
+        if (t.filters[i]) el.textContent = t.filters[i];
+    });
+
+    const labels = {
+        artist: t.artist,
+        title: t.drawingTitle,
+        category: t.category,
+        description: t.description,
+        drawing: t.selectDrawing
+    };
+
+    Object.entries(labels).forEach(([id, value]) => {
+        const label = document.querySelector(`label[for="${id}"]`);
+        if (label) label.textContent = value;
+    });
+
+    const categorySelect = document.getElementById("category");
+    if (categorySelect) {
+        categorySelect.options[0].textContent = t.selectCategory;
+        categorySelect.options[1].textContent = t.digital;
+        categorySelect.options[2].textContent = t.traditional;
+        categorySelect.options[3].textContent = t.other;
+    }
+
+    const description = document.getElementById("description");
+    if (description) description.placeholder = t.descriptionPlaceholder;
+
+    const sendButton = document.getElementById("submitButton");
+    if (sendButton && !sendButton.disabled) {
+        sendButton.textContent = t.send;
+    }
+
+    const aboutParagraphs = document.querySelectorAll(".about-content p");
+    [t.about1, t.about2, t.about3].forEach((value, i) => {
+        if (aboutParagraphs[i]) aboutParagraphs[i].textContent = value;
+    });
+
+    const backButton = document.querySelector(".button[href='index.html']");
+    if (backButton) backButton.textContent = t.back;
+
+    document.querySelectorAll(".language-selector button").forEach(button => {
+        button.classList.toggle("active", button.dataset.lang === lang);
+    });
+
+    localStorage.setItem("estrelaxART-language", lang);
+}
+
+document.querySelectorAll(".language-selector button").forEach(button => {
+    button.addEventListener("click", () => {
+        translatePage(button.dataset.lang);
+    });
+});
+
+const savedLanguage = localStorage.getItem("estrelaxART-language") || "es";
+translatePage(savedLanguage);
 
 </script>
 
